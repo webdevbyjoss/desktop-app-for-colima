@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: no featured extension is required.
  ***********************************************************************/
 
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
@@ -59,7 +61,7 @@ test('init should call init on certificates', async () => {
 test('readFeaturedJson should be valid', async () => {
   const extensionsJson = featured.readFeaturedJson();
   expect(extensionsJson).toBeDefined();
-  expect(extensionsJson.length).toBeGreaterThanOrEqual(2);
+  expect(Array.isArray(extensionsJson)).toBeTruthy();
 });
 
 test('getFeaturedExtensions should check installable extensions', async () => {

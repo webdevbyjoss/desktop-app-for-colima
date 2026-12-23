@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the name of the product.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -81,7 +83,7 @@ test('expect image to fill full height of parent with object-cover scaling', asy
 
   const image: HTMLImageElement = await vi.waitFor(() => {
     const img = screen.getByRole('img', {
-      name: 'Podman Desktop 1.1.0 release image',
+      name: 'Desktop app for Colima 1.1.0 release image',
     });
     expect(img).toBeInTheDocument();
     return img as HTMLImageElement;
@@ -99,7 +101,7 @@ test('expect image to be hidden if there is a loading error', async () => {
 
   const image: HTMLImageElement = await vi.waitFor(() => {
     const img = getByRole('img', {
-      name: 'Podman Desktop 1.1.0 release image',
+      name: 'Desktop app for Colima 1.1.0 release image',
     });
     expect(img).toBeInTheDocument();
     expect(img).instanceof(HTMLImageElement);

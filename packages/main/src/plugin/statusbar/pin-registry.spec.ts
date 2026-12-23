@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: Colima is pinned by default.
  ***********************************************************************/
 
 import type { ProviderInfo } from '@desktop-framework/api';
@@ -75,17 +77,17 @@ const KIND_EMPTY_CLUSTER_PROVIDER: ProviderInfo = {
   kubernetesConnections: [],
 };
 
-const PODMAN_PROVIDER: ProviderInfo = {
-  id: 'podman',
-  name: 'Podman',
+const COLIMA_PROVIDER: ProviderInfo = {
+  id: 'colima',
+  name: 'Colima',
   kubernetesConnections: [],
   vmConnections: [],
   containerConnections: [
     {
-      name: 'podman-machine-default',
-      displayName: 'Podman Machine Default',
+      name: 'default',
+      displayName: 'default',
       status: 'started',
-      type: 'podman',
+      type: 'docker',
     },
   ],
 } as unknown as ProviderInfo;
@@ -116,7 +118,7 @@ function getPinRegistry(): PinRegistry {
 beforeEach(() => {
   vi.resetAllMocks();
   vi.mocked(PROVIDER_REGISTRY_MOCK.getProviderInfos).mockReturnValue([
-    PODMAN_PROVIDER,
+    COLIMA_PROVIDER,
     KIND_ONE_CLUSTER_PROVIDER,
     COMPOSE_PROVIDER,
   ]);
@@ -129,13 +131,13 @@ describe('getOptions', () => {
     const options = pinRegistry.getOptions();
 
     expect(options).toHaveLength(2);
-    // podman provider should be listed and pinned by default
+    // colima provider should be listed and pinned by default
 
     expect(options).toEqual(
       expect.arrayContaining([
         {
-          value: PODMAN_PROVIDER.id,
-          label: PODMAN_PROVIDER.name,
+          value: COLIMA_PROVIDER.id,
+          label: COLIMA_PROVIDER.name,
           pinned: true,
         },
         {
@@ -180,13 +182,13 @@ describe('init', () => {
     ]);
   });
 
-  test('empty configuration should use default (podman)', () => {
+  test('empty configuration should use default (colima)', () => {
     const pinRegistry = getPinRegistry();
     pinRegistry.init();
 
     expect(pinRegistry.getOptions()).toContainEqual({
-      value: PODMAN_PROVIDER.id,
-      label: PODMAN_PROVIDER.name,
+      value: COLIMA_PROVIDER.id,
+      label: COLIMA_PROVIDER.name,
       pinned: true,
     });
   });
@@ -220,8 +222,8 @@ describe('init', () => {
     expect(pinRegistry.getOptions()).toEqual(
       expect.arrayContaining([
         {
-          value: PODMAN_PROVIDER.id,
-          label: PODMAN_PROVIDER.name,
+          value: COLIMA_PROVIDER.id,
+          label: COLIMA_PROVIDER.name,
           pinned: false, // false
         },
         {
@@ -248,7 +250,7 @@ describe('pin / unpin', () => {
     // 1. first we should update the configuration
     expect(CONFIGURATION_MOCK.update).toHaveBeenCalledWith(
       STATUS_BAR_PIN_CONSTANTS.PINNED_CONFIGURATION_PROPERTY,
-      expect.arrayContaining([PODMAN_PROVIDER.id, KIND_ONE_CLUSTER_PROVIDER.id]),
+      expect.arrayContaining([COLIMA_PROVIDER.id, KIND_ONE_CLUSTER_PROVIDER.id]),
     );
 
     // 2. api sender should have been notified
@@ -267,7 +269,7 @@ describe('pin / unpin', () => {
   });
 
   test('unpin should save and notify', async () => {
-    pinRegistry.unpin(PODMAN_PROVIDER.id);
+    pinRegistry.unpin(COLIMA_PROVIDER.id);
 
     // 1. first we should update the configuration
     expect(CONFIGURATION_MOCK.update).toHaveBeenCalledWith(STATUS_BAR_PIN_CONSTANTS.PINNED_CONFIGURATION_PROPERTY, []);
@@ -278,8 +280,8 @@ describe('pin / unpin', () => {
         STATUS_BAR_PIN_CONSTANTS.PIN_OPTIONS_UPDATE,
         expect.arrayContaining([
           {
-            value: PODMAN_PROVIDER.id,
-            label: PODMAN_PROVIDER.name,
+            value: COLIMA_PROVIDER.id,
+            label: COLIMA_PROVIDER.name,
             pinned: false,
           },
         ]),
@@ -288,21 +290,21 @@ describe('pin / unpin', () => {
   });
 
   test('pin should emit a telemetry event', async () => {
-    pinRegistry.pin(PODMAN_PROVIDER.id);
+    pinRegistry.pin(COLIMA_PROVIDER.id);
 
     await vi.waitFor(() => {
       expect(TELEMETRY_MOCK.track).toHaveBeenCalledWith(PIN_REGISTRY_TELEMETRY_EVENTS.PIN, {
-        optionId: PODMAN_PROVIDER.id,
+        optionId: COLIMA_PROVIDER.id,
       });
     });
   });
 
   test('unpin should emit a telemetry event', async () => {
-    pinRegistry.unpin(PODMAN_PROVIDER.id);
+    pinRegistry.unpin(COLIMA_PROVIDER.id);
 
     await vi.waitFor(() => {
       expect(TELEMETRY_MOCK.track).toHaveBeenCalledWith(PIN_REGISTRY_TELEMETRY_EVENTS.UNPIN, {
-        optionId: PODMAN_PROVIDER.id,
+        optionId: COLIMA_PROVIDER.id,
       });
     });
   });

@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: refer to Colima.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -597,7 +599,7 @@ describe('proxy update message', () => {
       expect(window.showMessageBox).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'warning',
-          message: expect.stringContaining('restart the Podman machine'),
+          message: expect.stringContaining('restart the Colima profile'),
         }),
       );
     });
@@ -641,7 +643,7 @@ describe('proxy update message', () => {
     await vi.waitFor(() => {
       const call = vi.mocked(window.showMessageBox).mock.calls[0]?.[0];
       expect(call?.type).toBe('warning');
-      expect(call?.message).toContain('restart the Podman machine');
+      expect(call?.message).toContain('restart the Colima profile');
       expect(call?.message).toContain('Running containers will need to be restarted');
     });
   });

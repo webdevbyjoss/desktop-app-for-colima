@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: updates and release notes only come from the URLs defined by the product.
  ***********************************************************************/
 
 import * as https from 'node:https';
@@ -123,6 +125,9 @@ export class Updater {
           summary: product.releaseNotes.summary,
         },
       };
+    }
+    if (!rootPackage.homepage || !rootPackage.repository) {
+      return { releaseNotesAvailable: false, notesURL: '' };
     }
     let version = app.getVersion();
     if (import.meta.env.DEV && version.endsWith('-next')) {
@@ -363,6 +368,10 @@ export class Updater {
   }
 
   private getAppUpdateEnabled(): boolean {
+    // without its own feed, an application would be offered the releases of another product
+    if (!product.update?.url) {
+      return false;
+    }
     return this.configurationRegistry.getConfiguration('preferences').get<boolean>('update.appUpdate', true);
   }
 

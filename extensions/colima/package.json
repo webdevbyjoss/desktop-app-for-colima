@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schemas/extension-schema.json",
+  "name": "colima",
+  "displayName": "Colima",
+  "description": "Create and manage Colima profiles: Docker engines and Kubernetes in lightweight VMs",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "publisher": "desktop-app-for-colima",
+  "license": "Apache-2.0",
+  "engines": {
+    "podman-desktop": "^0.0.1"
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Colima",
+      "properties": {
+        "colima.profile.cpus": {
+          "type": "number",
+          "format": "cpu",
+          "minimum": 1,
+          "default": 2,
+          "maximum": "HOST_TOTAL_CPU",
+          "scope": "ContainerConnection",
+          "description": "CPU(s)"
+        },
+        "colima.profile.memory": {
+          "type": "number",
+          "format": "memory",
+          "minimum": 1073741824,
+          "default": 2147483648,
+          "maximum": "HOST_TOTAL_MEMORY",
+          "step": 536870912,
+          "scope": "ContainerConnection",
+          "description": "Memory"
+        },
+        "colima.profile.disk": {
+          "type": "number",
+          "format": "diskSize",
+          "minimum": 10737418240,
+          "default": 107374182400,
+          "maximum": "HOST_TOTAL_DISKSIZE",
+          "step": 1073741824,
+          "scope": "ContainerConnection",
+          "description": "Disk size"
+        },
+        "colima.profile.kubernetes": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerConnection",
+          "description": "Kubernetes (k3s)",
+          "hidden": true
+        },
+        "colima.profile.rosetta": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerConnection",
+          "description": "Run amd64 images with Rosetta (Apple silicon, vz only)",
+          "when": "isMac",
+          "hidden": true
+        },
+        "colima.factory.name": {
+          "type": "string",
+          "default": "default",
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Name"
+        },
+        "colima.factory.cpus": {
+          "type": "number",
+          "format": "cpu",
+          "minimum": 1,
+          "default": "HOST_HALF_CPU_CORES",
+          "maximum": "HOST_TOTAL_CPU",
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "CPU(s)"
+        },
+        "colima.factory.memory": {
+          "type": "number",
+          "format": "memory",
+          "minimum": 1073741824,
+          "default": 4294967296,
+          "maximum": "HOST_TOTAL_MEMORY",
+          "step": 536870912,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Memory"
+        },
+        "colima.factory.disk": {
+          "type": "number",
+          "format": "diskSize",
+          "minimum": 10737418240,
+          "default": 107374182400,
+          "maximum": "HOST_TOTAL_DISKSIZE",
+          "step": 1073741824,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Disk size"
+        },
+        "colima.factory.runtime": {
+          "type": "string",
+          "default": "docker",
+          "enum": [
+            "docker",
+            "containerd",
+            "incus"
+          ],
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Runtime (containers are listed for docker only)"
+        },
+        "colima.factory.vmType": {
+          "type": "string",
+          "default": "vz",
+          "enum": [
+            "vz",
+            "qemu",
+            "krunkit"
+          ],
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "VM type",
+          "when": "isMac"
+        },
+        "colima.factory.mountType": {
+          "type": "string",
+          "default": "virtiofs",
+          "enum": [
+            "virtiofs",
+            "sshfs",
+            "9p"
+          ],
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Folder sharing",
+          "when": "isMac"
+        },
+        "colima.factory.mounts": {
+          "type": "string",
+          "default": "",
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Shared folders (default: your home folder)",
+          "placeholder": "~/projects:w, ~/data"
+        },
+        "colima.factory.kubernetes": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Kubernetes (k3s)"
+        },
+        "colima.factory.rosetta": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Run amd64 images with Rosetta (Apple silicon, vz only)",
+          "when": "isMac"
+        },
+        "colima.factory.activate": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Make it the active Docker context for the command line"
+        },
+        "colima.factory.sshConfig": {
+          "type": "boolean",
+          "default": false,
+          "scope": "ContainerProviderConnectionFactory",
+          "description": "Add the VM to your SSH configuration"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build && node ./scripts/build.js",
+    "test": "vitest run --coverage --passWithNoTests",
+    "test:watch": "vitest watch --coverage --passWithNoTests",
+    "watch": "vite build --watch"
+  },
+  "dependencies": {
+    "@podman-desktop/api": "workspace:*",
+    "ssh2": "^1.17.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/ssh2": "^1.15.6",
+    "adm-zip": "^0.6.1",
+    "mkdirp": "^3.0.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

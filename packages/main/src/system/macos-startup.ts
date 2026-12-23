@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: never touch the login item of Podman Desktop.
  ***********************************************************************/
 
 import { existsSync } from 'node:fs';
@@ -22,10 +24,12 @@ import path from 'node:path';
 
 import { app } from 'electron';
 
+import product from '/@product.json' with { type: 'json' };
+
 /**
  * On macOS, startup on login is done via app.setLoginItemSettings().
  * This uses the macOS SMAppService API, which properly registers
- * the app bundle so that "Podman Desktop" is displayed in
+ * the app bundle so that the name of the product is displayed in
  * Login Items & Extensions (rather than "bash").
  *
  * Legacy installs used a LaunchAgent plist file — this class
@@ -40,10 +44,7 @@ export class MacosStartup {
     this.podmanDesktopBinaryPath = app.getPath('exe');
 
     // legacy plist file path (used before switching to app.setLoginItemSettings)
-    this.legacyPlistFile = path.resolve(
-      app.getPath('home'),
-      'Library/LaunchAgents/io.podman_desktop.PodmanDesktop.plist',
-    );
+    this.legacyPlistFile = path.resolve(app.getPath('home'), `Library/LaunchAgents/${product.appId}.plist`);
   }
 
   shouldEnable(): boolean {
@@ -73,7 +74,7 @@ export class MacosStartup {
       openAtLogin: true,
     });
 
-    console.info(`Registered Podman Desktop as a login item using ${this.podmanDesktopBinaryPath} location.`);
+    console.info(`Registered ${product.name} as a login item using ${this.podmanDesktopBinaryPath} location.`);
   }
 
   async disable(): Promise<void> {

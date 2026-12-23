@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: link to the Colima documentation. -->
 <script lang="ts">
 import type {
   CommandInfo,
@@ -482,7 +483,7 @@ function getIcon(item: CommandPaletteItem): IconType {
             <div class='text-lg font-bold'>No results matching '{inputValue}' found</div>
             {#if searchOptionsSelectedIndex === 2}
               <div class='text-md'>Not what you expected? Double-check your spelling or try searching for:</div>
-              <Button icon={faChevronRight} type='link' onclick={(): Promise<void> => window.openExternal('https://podman-desktop.io/docs')}>Browse All Documentation</Button>
+              <Button icon={faChevronRight} type='link' onclick={(): Promise<void> => window.openExternal('https://colima.run')}>Browse the Colima Documentation</Button>
             {/if}
           </div>
         {/if}

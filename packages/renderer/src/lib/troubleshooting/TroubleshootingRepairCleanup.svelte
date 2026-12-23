@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: hide the section when no engine supports it. -->
 <script lang="ts">
 import type { ProviderInfo } from '@desktop-framework/api';
 import { faBroom, faWarning } from '@fortawesome/free-solid-svg-icons';
@@ -50,6 +51,7 @@ async function cleanup(): Promise<void> {
 }
 </script>
 
+{#if providerIdsWithCleanup.length > 0}
 <div class="flex flex-row items-end">
   <div>
     <div class="text-[var(--pd-content-header)] flex flex-row items-center">Clear / purge data</div>
@@ -86,3 +88,4 @@ async function cleanup(): Promise<void> {
     {/if}
   </div>
 </div>
+{/if}

@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: accept a file without recommendations.
  ***********************************************************************/
 
 import { type IConfigurationNode, IConfigurationRegistry } from '@desktop-framework/api/configuration';
@@ -32,7 +34,13 @@ import { Featured } from '/@/plugin/featured/featured.js';
 import { rotateArray } from '/@/plugin/util/array-mutation.js';
 
 // eslint-disable-next-line no-restricted-imports
-import recommendations from '../../../../../recommendations.json' with { type: 'json' };
+import recommendationsJSONFile from '../../../../../recommendations.json' with { type: 'json' };
+
+// typed here as the file of this product has no entry to infer the types from
+const recommendations: {
+  extensions: (Omit<ExtensionBanner, 'featured'> & { publishDate: string; when?: string })[];
+  registries: { id: string; name: string; extensionId: string; errors: string[] }[];
+} = recommendationsJSONFile;
 
 @injectable()
 export class RecommendationsRegistry {

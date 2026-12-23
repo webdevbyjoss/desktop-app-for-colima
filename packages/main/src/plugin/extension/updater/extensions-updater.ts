@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: accept a product without a catalog.
  ***********************************************************************/
 
 import type { ExtensionUpdateInfo } from '@desktop-framework/api';
@@ -56,7 +58,7 @@ export class ExtensionsUpdater {
   async init(): Promise<void> {
     const autoCheckUpdatesKey = `${ExtensionsUpdaterSettings.SectionName}.${ExtensionsUpdaterSettings.AutoCheckUpdates}`;
     const autoUpdateKey = `${ExtensionsUpdaterSettings.SectionName}.${ExtensionsUpdaterSettings.AutoUpdate}`;
-    const catalogTitle = new URL(product.catalog.default).hostname;
+    const catalogTitle = URL.parse(product.catalog.default)?.hostname;
     const updateFetchedText = catalogTitle ? ` The updates are fetched from ${catalogTitle}` : '';
 
     const extensionLoaderConfiguration: IConfigurationNode = {

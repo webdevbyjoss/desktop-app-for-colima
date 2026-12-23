@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: links opened without a confirmation.
  ***********************************************************************/
 
 import { EventEmitter } from 'node:events';
@@ -380,16 +382,16 @@ test('Check SecurityRestrictions on known domains', async () => {
   await pluginSystem.setupSecurityRestrictionsOnLinks(messageBox);
 
   // call with a link
-  const value = await securityRestrictionCurrentHandler.handler?.('https://www.podman-desktop.io');
+  const value = await securityRestrictionCurrentHandler.handler?.('https://www.colima.run');
   expect(value).toBeTruthy();
 
   expect(showMessageBoxMock).not.toBeCalled();
 
   // expect openExternal has been called
-  expect(shell.openExternal).toBeCalledWith('https://www.podman-desktop.io');
+  expect(shell.openExternal).toBeCalledWith('https://www.colima.run');
 });
 
-test.each(['https://podman.io', 'https://docs.podman-desktop.io', 'http://localhost:8080', 'http://127.0.0.1'])(
+test.each(['https://colima.run', 'https://docs.colima.run', 'http://localhost:8080', 'http://127.0.0.1'])(
   'Check SecurityRestrictions skips confirmation for exact domain or subdomain %s',
   async url => {
     const showMessageBoxMock = vi.fn();
@@ -408,10 +410,10 @@ test.each(['https://podman.io', 'https://docs.podman-desktop.io', 'http://localh
 );
 
 test.each([
-  'https://evilpodman.io',
+  'https://evilcolima.run',
   'https://notlocalhost.com',
-  'https://evilpodman-desktop.io',
-  'https://podman.io.evil.com',
+  'https://podman-desktop.io',
+  'https://colima.run.evil.com',
 ])('Check SecurityRestrictions asks confirmation for look-alike domain %s', async url => {
   const showMessageBoxMock = vi.fn();
   const messageBox = {

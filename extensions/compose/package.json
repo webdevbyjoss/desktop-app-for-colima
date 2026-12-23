@@ -2,7 +2,7 @@
   "$schema": "../../schemas/extension-schema.json",
   "name": "compose",
   "displayName": "Compose",
-  "description": "Install Compose binary to work with Podman",
+  "description": "Install the Compose command line tool",
   "version": "1.32.0-next",
   "icon": "icon.png",
   "publisher": "podman-desktop",
@@ -18,7 +18,7 @@
   },
   "main": "./dist/extension.js",
   "product": {
-    "composeDescription": "The Compose extension provides optional command line support for [Compose files](https://compose-spec.io/) with Podman.\n\nMore information: [Podman Desktop Documentation](https://podman-desktop.io/docs/tags/compose)"
+    "composeDescription": "The Compose extension provides optional command line support for [Compose files](https://compose-spec.io/).\n\nMore information: [Docker Compose documentation](https://docs.docker.com/compose/)"
   },
   "contributes": {
     "commands": [
@@ -86,12 +86,12 @@
           "content": [
             [
               {
-                "value": "Podman Desktop provides optional command line support for Compose files with Podman."
+                "value": "Desktop app for Colima provides optional command line support for Compose files."
               }
             ],
             [
               {
-                "value": "> ℹ️ **Note:** If you would like to use `docker compose up` or `docker-compose` with Podman, [enable Docker Compatibility](/preferences/default/preferences.dockerCompatibility).",
+                "value": "> ℹ️ **Note:** If you would like to use `docker-compose`, make sure that the Colima profile is the active Docker context.",
                 "highlight": true
               }
             ],
@@ -126,7 +126,7 @@
           "content": [
             [
               {
-                "value": "Compose has been successfully downloaded! In order for `podman compose` (podman CLI v4.7.0+) to work correctly, it is required for Compose to be installed system-wide for `podman` to access the binary.\n\nThe next step will install Compose system-wide. **You will be prompted for system privileges when enabling this.**"
+                "value": "Compose has been successfully downloaded! To run `docker-compose` from any terminal, Compose needs to be installed system-wide.\n\nThe next step will install Compose system-wide. **You will be prompted for system privileges when enabling this.**"
               }
             ]
           ]
@@ -155,7 +155,7 @@
           "content": [
             [
               {
-                "value": "#### How to use Compose\nRun `podman compose up` (podman CLI v4.7.0+) or `docker-compose` in a directory with a `compose.yaml`. Podman Desktop will automatically detect the Compose deployment and show it in the container list.'\n\n`$ podman compose up`",
+                "value": "#### How to use Compose\nRun `docker-compose up` in a directory with a `compose.yaml`. Desktop app for Colima will automatically detect the Compose deployment and show it in the container list.'\n\n`$ docker-compose up`",
                 "highlight": true
               }
             ]

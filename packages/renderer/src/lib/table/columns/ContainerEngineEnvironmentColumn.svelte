@@ -1,7 +1,8 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: always show the name of the engine, as the type of Colima is docker. -->
 <script lang="ts">
 import Label from '/@/lib/ui/Label.svelte';
 import ProviderInfoCircle from '/@/lib/ui/ProviderInfoCircle.svelte';
-import { containerConnectionCount, providerInfos } from '/@/stores/providers';
+import { providerInfos } from '/@/stores/providers';
 
 interface Props {
   object: {
@@ -19,13 +20,7 @@ const connection = $derived(
     ?.containerConnections?.find(({ name }) => name === connectionName),
 );
 
-const displayName = $derived.by(() => {
-  if (!connection) return object.engineId;
-
-  if ($containerConnectionCount[connection.type] > 1) return connection.displayName;
-
-  return connection.type;
-});
+const displayName = $derived(connection?.displayName ?? object.engineId);
 </script>
 
 <Label tip={connection?.endpoint?.socketPath} name={displayName}>

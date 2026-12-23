@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: hide the section when there is no guide. -->
 <script lang="ts">
 import type { Guide } from '@desktop-framework/api/learning-center';
 import { Carousel, Expandable } from '@podman-desktop/ui-svelte';
@@ -21,6 +22,7 @@ onMount(async () => {
 {/snippet}
 
 
+{#if guides.length > 0}
 <div class="flex flex-1 flex-col bg-[var(--pd-content-card-bg)] p-5 rounded-lg">
   <Expandable bind:initialized={expandableState.initialized} bind:expanded={expandableState.expanded} onclick={expandableState.toggle.bind(expandableState)}>
     <!-- eslint-disable-next-line sonarjs/no-unused-vars -->
@@ -30,3 +32,4 @@ onMount(async () => {
     </div>
   </Expandable>
 </div>
+{/if}

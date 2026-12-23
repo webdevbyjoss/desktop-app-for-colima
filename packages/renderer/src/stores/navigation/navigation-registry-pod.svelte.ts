@@ -14,19 +14,30 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: only show the page for engines that have pods.
  ***********************************************************************/
 
 import { type GoToInfo, NavigationPage } from '@desktop-framework/api';
 
 import PodIcon from '/@/lib/images/PodIcon.svelte';
 import { podsInfos } from '/@/stores/pods';
+import { providerInfos } from '/@/stores/providers';
 
 import type { NavigationRegistryEntry } from './navigation-registry';
 
 let count = $state(0);
+let supported = $state(false);
+let hiddenByUser = $state(false);
 let destinations = $state<GoToInfo[]>([]);
 
 export function createNavigationPodEntry(): NavigationRegistryEntry {
+  // a Docker engine has no pods: the pods of a cluster are in the Kubernetes pages
+  providerInfos.subscribe(providers => {
+    supported = providers.some(provider =>
+      provider.containerConnections.some(connection => connection.type === 'podman'),
+    );
+  });
   podsInfos.subscribe(pods => {
     count = pods.length;
     destinations = [
@@ -50,6 +61,12 @@ export function createNavigationPodEntry(): NavigationRegistryEntry {
     link: '/pods',
     tooltip: 'Pods',
     type: 'entry',
+    get hidden() {
+      return hiddenByUser || !supported;
+    },
+    set hidden(value: boolean) {
+      hiddenByUser = value;
+    },
     get destinations() {
       return destinations;
     },

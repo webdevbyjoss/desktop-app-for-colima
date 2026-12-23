@@ -3,31 +3,31 @@
     {
       "id": "start-a-container",
       "title": "Start a Container",
-      "description": "With Podman Desktop, you can start a container from an image on your container engine. You can interact with the running container by using the terminal or by opening your browser to the exposed ports.",
+      "description": "With Desktop app for Colima, you can start a container from an image on your container engine. You can interact with the running container by using the terminal or by opening your browser to the exposed ports.",
       "buttonIcon": "fas fa-circle-plus",
       "buttonTitle": "Create Container",
       "buttonLink": "/containers",
       "tutorialLink": "",
-      "learnMore": "https://podman-desktop.io/docs/containers/starting-a-container",
+      "learnMore": "https://docs.docker.com/get-started/docker-concepts/running-containers/",
       "when": "containerListLength === 0 && runningContainerConnections > 0"
     },
     {
       "id": "explore-kubernetes",
       "title": "Explore Kubernetes",
-      "description": "Podman Desktop and Podman have many features allowing easy migration from containers to Kubernetes. Inspect, configure, and orchestrate your pods, services, and deployments with ease.",
+      "description": "Turn on Kubernetes in a Colima profile to run a local k3s cluster. Inspect, configure, and orchestrate your pods, services, and deployments with ease.",
       "buttonIcon": "podman-desktop-icon-kube-icon",
       "buttonTitle": "Manage Kubernetes",
       "buttonLink": "/kubernetes/dashboard",
       "tutorialLink": "",
-      "learnMore": "https://podman-desktop.io/docs/kubernetes",
+      "learnMore": "https://kubernetes.io/docs/concepts/",
       "when": "!kubernetesConnections && !reachableContexts"
     },
     {
       "id": "install-extensions",
       "title": "Install Extensions",
-      "description": "Installing an extension is a great way to expand the capabilities of Podman Desktop. You have the option to install an extension from the catalog or a custom extension of your choice.",
+      "description": "Installing an extension is a great way to expand the capabilities of Desktop app for Colima. Extensions written for Podman Desktop can be installed from their OCI image.",
       "buttonIcon": "fas fa-book-open",
-      "buttonTitle": "Open Catalog",
+      "buttonTitle": "Open Extensions",
       "buttonLink": "/extensions",
       "tutorialLink": "",
       "learnMore": "https://podman-desktop.io/docs/extensions/install",
@@ -36,12 +36,12 @@
     {
       "id": "manage-docker",
       "title": "Manage Docker",
-      "description": "With Podman Desktop, you can configure a Docker-compatible environment using the Settings page. After configuration, your Docker tools are directed to use the Podman engine and your Compose application can be run using the Podman CLI.",
+      "description": "Colima provides a Docker engine, so your Docker commands and Compose applications work unchanged. Choose the active Docker context in the Settings page.",
       "buttonIcon": "fas fa-gears",
       "buttonTitle": "Manage compatibility",
       "buttonLink": "/preferences/docker-compatibility",
       "tutorialLink": "",
-      "learnMore": "https://podman-desktop.io/docs/migrating-from-docker/managing-docker-compatibility",
+      "learnMore": "https://docs.docker.com/engine/manage-resources/contexts/",
       "when": "isDockerCompatibilityEnabled"
     }
   ]

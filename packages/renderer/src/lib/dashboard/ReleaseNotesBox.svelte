@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: use the name of the product. -->
 <script lang="ts">
 import type { ReleaseNotes } from '@desktop-framework/api';
 import { faCircleArrowUp } from '@fortawesome/free-solid-svg-icons';
@@ -81,7 +82,7 @@ onDestroy(async () => {
           src={notesInfo.image}
           onerror={onImageError}
           class="h-full max-w-[20%] object-cover"
-          alt={`Podman Desktop ${currentVersion} release image`} />
+          alt={`Desktop app for Colima ${currentVersion} release image`} />
       {/if}
       <div class="flex flex-col flex-1 h-100% self-start p-5">
         <div class="flex flex-row items-center justify-between">

@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: do not send feedback on experimental features to Podman Desktop.
  ***********************************************************************/
 
 import type { IDisposable } from '@desktop-framework/api';
@@ -84,7 +86,6 @@ export class DashboardService implements IDisposable {
           type: 'object',
           default: false,
           experimental: {
-            githubDiscussionLink: 'https://github.com/podman-desktop/podman-desktop/discussions/16055',
             image: dashboardImage,
           },
         },

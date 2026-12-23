@@ -14,17 +14,28 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: the section needs a provider that supports it.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
 
+import type { ProviderInfo } from '@desktop-framework/api';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { expect, test, vi } from 'vitest';
 
 import TroubleshootingRepairCleanup from './TroubleshootingRepairCleanup.svelte';
 
+const providers = [{ internalId: 'provider', cleanupSupport: true } as unknown as ProviderInfo];
+
+test('displays nothing when no provider supports the cleanup', () => {
+  render(TroubleshootingRepairCleanup, { providers: [{ ...providers[0], cleanupSupport: false }] });
+
+  expect(screen.queryByRole('button', { name: 'Clear / Purge Data' })).not.toBeInTheDocument();
+});
+
 test('displays what the cleanup action will and will not delete', () => {
-  render(TroubleshootingRepairCleanup);
+  render(TroubleshootingRepairCleanup, { providers });
 
   expect(screen.getByText('Proceeding with this action will result in data loss.')).toBeInTheDocument();
   expect(screen.getByText('It will delete:')).toBeInTheDocument();
@@ -38,7 +49,7 @@ test('displays what the cleanup action will and will not delete', () => {
 test('Check cleanupProviders is called and button is in progress', async () => {
   vi.mocked(window.showMessageBox).mockResolvedValue({ response: 'Clear / Purge Data' });
 
-  render(TroubleshootingRepairCleanup);
+  render(TroubleshootingRepairCleanup, { providers });
 
   // expect to have the cleanup button
   const cleanupButton = screen.getByRole('button', { name: 'Clear / Purge Data' });
@@ -80,7 +91,7 @@ test('Check cleanupProviders is called and button is in progress', async () => {
 test('Check errors are displayed with clipboard button', async () => {
   vi.mocked(window.showMessageBox).mockResolvedValue({ response: 'Clear / Purge Data' });
 
-  render(TroubleshootingRepairCleanup);
+  render(TroubleshootingRepairCleanup, { providers });
 
   // expect to have the cleanup button
   const cleanupButton = screen.getByRole('button', { name: 'Clear / Purge Data' });

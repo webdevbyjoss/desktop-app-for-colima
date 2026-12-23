@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the name of the product.
  ***********************************************************************/
 
 import type { ChildProcess } from 'node:child_process';
@@ -143,7 +145,7 @@ export class Exec {
         const escapedShellScript = shellScript.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         args = [
           '-e',
-          `do shell script "${escapedShellScript}" with prompt "Podman Desktop requires admin privileges " with administrator privileges`,
+          `do shell script "${escapedShellScript}" with prompt "Desktop app for Colima requires admin privileges " with administrator privileges`,
         ];
         command = 'osascript';
       } else if (isLinux()) {

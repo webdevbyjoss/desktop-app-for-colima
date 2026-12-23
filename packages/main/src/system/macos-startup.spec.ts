@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the identifiers of the product.
  ***********************************************************************/
 
 import { existsSync } from 'node:fs';
@@ -76,7 +78,9 @@ describe('enable', () => {
       openAtLogin: true,
     });
 
-    expect(console.info).toHaveBeenCalledWith(expect.stringContaining('Registered Podman Desktop as a login item'));
+    expect(console.info).toHaveBeenCalledWith(
+      expect.stringContaining('Registered Desktop app for Colima as a login item'),
+    );
   });
 
   test('should remove legacy plist file if it exists', async () => {
@@ -85,7 +89,7 @@ describe('enable', () => {
     await macosStartup.enable();
 
     expect(unlink).toHaveBeenCalledWith(
-      expect.stringContaining('Library/LaunchAgents/io.podman_desktop.PodmanDesktop.plist'),
+      expect.stringContaining('Library/LaunchAgents/io.github.webdevbyjoss.DesktopAppForColima.plist'),
     );
     expect(app.setLoginItemSettings).toHaveBeenCalledWith({
       openAtLogin: true,
@@ -137,7 +141,7 @@ describe('disable', () => {
     await macosStartup.disable();
 
     expect(unlink).toHaveBeenCalledWith(
-      expect.stringContaining('Library/LaunchAgents/io.podman_desktop.PodmanDesktop.plist'),
+      expect.stringContaining('Library/LaunchAgents/io.github.webdevbyjoss.DesktopAppForColima.plist'),
     );
     expect(app.setLoginItemSettings).toHaveBeenCalledWith({
       openAtLogin: false,

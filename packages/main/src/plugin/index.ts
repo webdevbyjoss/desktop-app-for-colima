@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: links opened without a confirmation.
  ***********************************************************************/
 
 /**
@@ -406,7 +408,7 @@ export class PluginSystem {
 
       // if url is a known domain, open it directly
       const urlObject = new URL(url);
-      const validDomains = ['podman-desktop.io', 'podman.io', 'localhost', '127.0.0.1'];
+      const validDomains = ['colima.run', 'localhost', '127.0.0.1'];
       const skipConfirmationUrl = validDomains.some(
         domain => urlObject.hostname === domain || urlObject.hostname.endsWith(`.${domain}`),
       );

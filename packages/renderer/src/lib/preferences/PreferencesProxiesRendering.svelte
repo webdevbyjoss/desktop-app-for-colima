@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: refer to Colima. -->
 <script lang="ts">
 import { type DialogType, PROXY_CONFIG_KEYS, ProxyState } from '@desktop-framework/api';
 import { faPen } from '@fortawesome/free-solid-svg-icons';
@@ -102,7 +103,7 @@ async function updateProxySettings(): Promise<void> {
   let type: DialogType = 'info';
   if (hasMachineConnections) {
     message +=
-      ' You might need to restart the Podman machine for the changes to take effect. Running containers without a restart policy will need to be restarted manually after the machine restart.';
+      ' You might need to restart the Colima profile for the changes to take effect. Running containers without a restart policy will need to be restarted manually after the machine restart.';
     type = 'warning';
   }
   if (hasNativeConnections) {

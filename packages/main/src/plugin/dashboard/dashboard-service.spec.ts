@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: no link to the discussions of Podman Desktop.
  ***********************************************************************/
 
 import type { ProviderContainerConnectionInfo, ProviderInfo } from '@desktop-framework/api';
@@ -147,7 +149,7 @@ test('should register a configuration', () => {
   expect(configurationNode?.properties?.[SYSTEM_OVERVIEW_EXPANDED]?.default).toBe(true);
   expect(
     configurationNode?.properties?.[ENHANCED_DASHBOARD_CONFIGURATION_KEY]?.experimental?.githubDiscussionLink,
-  ).toBe('https://github.com/podman-desktop/podman-desktop/discussions/16055');
+  ).toBeUndefined();
   expect(configurationNode?.properties?.[ENHANCED_DASHBOARD_CONFIGURATION_KEY]?.experimental?.image).toBeDefined();
 });
 

@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: no telemetry question when the product has no telemetry. -->
 <script lang="ts">
 import type { TelemetryMessages } from '@desktop-framework/api';
 import { Checkbox, Link } from '@podman-desktop/ui-svelte';
@@ -14,6 +15,9 @@ onMount(async () => {
   const alreadyPrompted = await welcomeUtils.havePromptedForTelemetry();
   if (!alreadyPrompted) {
     telemetryMessages = await window.getTelemetryMessages();
+    if (!telemetryMessages?.acceptMessage) {
+      return;
+    }
     await welcomeUtils.setTelemetry(telemetry);
     showTelemetry = true;
   }

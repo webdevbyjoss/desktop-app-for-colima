@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: test with a product that has a telemetry key.
  ***********************************************************************/
 
 import type { ExtensionInfo, TelemetryMessages } from '@desktop-framework/api';
@@ -75,7 +77,15 @@ vi.mock(
     }) as unknown as typeof TelemetryJSON,
 );
 
-vi.mock(import('/@product.json'));
+vi.mock(import('/@product.json'), async importOriginal => {
+  const { default: original } = await importOriginal();
+  return {
+    default: {
+      ...original,
+      telemetry: { key: 'test-key', acceptMessage: 'Accept', info: { link: 'Info', url: 'https://info.example.test' } },
+    },
+  };
+});
 
 class TelemetryTest extends Telemetry {
   constructor() {
@@ -506,10 +516,8 @@ describe('aggregateTrack', () => {
 
   test('should return custom telemetry message', () => {
     vi.mocked(product).telemetry.acceptMessage = 'Accept message';
-    vi.mocked(product).telemetry.info.link = 'Info message';
-    vi.mocked(product).telemetry.info.url = 'info-url';
-    vi.mocked(product).telemetry.privacy.link = 'Privacy message';
-    vi.mocked(product).telemetry.privacy.url = 'privacy-url';
+    vi.mocked(product).telemetry.info = { link: 'Info message', url: 'info-url' };
+    vi.mocked(product).telemetry.privacy = { link: 'Privacy message', url: 'privacy-url' };
 
     const messages = telemetry.getTelemetryMessages();
     expect(messages.acceptMessage).toBe('Accept message');
@@ -536,4 +544,26 @@ describe('aggregateTrack', () => {
       }),
     ]);
   });
+});
+
+test('a product without a key should have no telemetry', async () => {
+  vi.resetModules();
+  vi.doMock(import('/@product.json'), async importOriginal => {
+    const { default: original } = await importOriginal();
+    return { default: { ...original, telemetry: { key: '', acceptMessage: '' } } };
+  });
+  const { Telemetry: TelemetryWithoutKey } = await import('./telemetry.js');
+  const withoutKey = new TelemetryWithoutKey(
+    configurationRegistryMock,
+    defaultConfigurationMock,
+    lockedConfigurationMock,
+    ciDetectionMock,
+  );
+  // even when an old configuration file says that the user agreed
+  getConfigurationMock.mockReturnValue({ get: vi.fn().mockReturnValue(true) });
+
+  await withoutKey.init();
+
+  expect(TelemetryWithoutKey.isAvailable()).toBeFalsy();
+  expect(withoutKey.isTelemetryEnabled()).toBeFalsy();
 });

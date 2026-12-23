@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: direct feedback needs telemetry.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -40,6 +42,7 @@ beforeEach(() => {
     bug: '/bug/link',
     feature: '/feature/link',
   });
+  vi.mocked(window.getTelemetryMessages).mockResolvedValue({ acceptMessage: 'Accept' });
 });
 
 test('Expect developers feedback form to be rendered by default', async () => {
@@ -227,4 +230,15 @@ test('Expect if there no GitHub links to not have a new category other if there 
 
   const otherCategory = screen.queryByRole('button', { name: /Other/ });
   expect(otherCategory).not.toBeInTheDocument();
+});
+
+test('Expect no direct feedback without telemetry', async () => {
+  vi.mocked(window.getTelemetryMessages).mockResolvedValue({ acceptMessage: '' });
+  vi.mocked(window.getGitHubFeedbackLinks).mockResolvedValue(undefined);
+  vi.mocked(window.getFeedbackLinks).mockResolvedValue({ 'Colima issues': 'https://issues.example.test' });
+
+  const { findByRole, queryByText } = render(SendFeedback);
+
+  await findByRole('link', { name: 'Colima issues link' });
+  expect(queryByText('💬 Direct your words to the developers')).not.toBeInTheDocument();
 });

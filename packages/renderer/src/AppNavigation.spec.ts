@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: the Pods page needs an engine with pods.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -83,8 +85,8 @@ test('Test rendering of the navigation bar with empty items', async (_arg: unkno
   expect(dasboard).toBeInTheDocument();
   const containers = screen.getByRole('link', { name: 'Containers' });
   expect(containers).toBeInTheDocument();
-  const pods = screen.getByRole('link', { name: 'Pods' });
-  expect(pods).toBeInTheDocument();
+  // there is no engine with pods
+  expect(screen.queryByRole('link', { name: 'Pods' })).not.toBeInTheDocument();
   const images = screen.getByRole('link', { name: 'Images' });
   expect(images).toBeInTheDocument();
   const volumes = screen.getByRole('link', { name: 'Volumes' });

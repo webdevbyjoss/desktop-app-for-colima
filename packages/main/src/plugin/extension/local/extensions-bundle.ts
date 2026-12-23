@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: leave out the extensions excluded by the product.
  ***********************************************************************/
 import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
@@ -22,6 +24,10 @@ import { join } from 'node:path';
 import { inject, injectable, postConstruct } from 'inversify';
 
 import { type AnalyzedExtension, ExtensionAnalyzer } from '/@/plugin/extension/extension-analyzer.js';
+import product from '/@product.json' with { type: 'json' };
+
+// folders of the extensions kept in the repository but not part of this product
+const EXCLUDED_FOLDERS: ReadonlyArray<string> = product.extensions.excluded ?? [];
 
 @injectable()
 export class ExtensionsBundle {
@@ -72,7 +78,7 @@ export class ExtensionsBundle {
     const entries = await readdir(folderPath, { withFileTypes: true });
     // filter only directories ignoring node_modules directory
     return entries
-      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
+      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules' && !EXCLUDED_FOLDERS.includes(entry.name))
       .reduce((directories: string[], directory) => {
         const apiExtFolder = join(folderPath, directory.name, 'packages', 'extension');
         const plainExtFolder = join(folderPath, directory.name);
@@ -91,7 +97,7 @@ export class ExtensionsBundle {
 
     const entries = await readdir(folderPath, { withFileTypes: true });
     return entries
-      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
+      .filter(entry => entry.isDirectory() && entry.name !== 'node_modules' && !EXCLUDED_FOLDERS.includes(entry.name))
       .map(directory => {
         const rootExtPath = join(folderPath, directory.name);
         const plainExtPath = join(rootExtPath, 'builtin', `${directory.name}.cdix`);

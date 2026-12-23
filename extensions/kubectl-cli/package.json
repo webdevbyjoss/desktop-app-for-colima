@@ -2,7 +2,7 @@
   "$schema": "../../schemas/extension-schema.json",
   "name": "kubectl-cli",
   "displayName": "kubectl CLI",
-  "description": "Install and update kubectl CLI Tools without leaving Podman Desktop",
+  "description": "Install and update kubectl CLI Tools without leaving Desktop app for Colima",
   "version": "1.32.0-next",
   "icon": "icon.png",
   "publisher": "podman-desktop",
@@ -58,7 +58,7 @@
           "content": [
             [
               {
-                "value": "kubectl support in Podman Desktop enables you to use kubectl CLI ."
+                "value": "kubectl support in Desktop app for Colima enables you to use kubectl CLI ."
               }
             ],
             [
@@ -121,7 +121,7 @@
           "content": [
             [
               {
-                "value": "#### How to use kubectl \nRun `kubectl help` in the terminal for a list of commands to interact with your Kubernetes cluster. For example, try the 'Deploy to Kubernetes' button within Podman Desktop and view your pods with `kubectl`:\n\n`$ kubectl get pods`",
+                "value": "#### How to use kubectl \nRun `kubectl help` in the terminal for a list of commands to interact with your Kubernetes cluster. For example, try the 'Deploy to Kubernetes' button within Desktop app for Colima and view your pods with `kubectl`:\n\n`$ kubectl get pods`",
                 "highlight": true
               }
             ]

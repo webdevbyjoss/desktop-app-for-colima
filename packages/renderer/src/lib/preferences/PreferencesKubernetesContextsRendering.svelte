@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: use the name of the product. -->
 <script lang="ts">
 import type { KubeContext, SelectedResourceName } from '@desktop-framework/api';
 import { faQuestionCircle } from '@fortawesome/free-regular-svg-icons';
@@ -226,7 +227,7 @@ async function connect(contextName: string): Promise<void> {
       aria-label="No Resource Panel"
       icon={EngineIcon}
       title="No Kubernetes contexts found"
-      message="Check that Kubernetes context is created and selected. You can create local Kubernetes cluster from Podman Desktop. Path to the Kubeconfig file for accessing clusters: {kubeconfigFilePath}"
+      message="Check that Kubernetes context is created and selected. You can create local Kubernetes cluster from Desktop app for Colima. Path to the Kubeconfig file for accessing clusters: {kubeconfigFilePath}"
       hidden={$kubernetesContexts.length > 0}>
       <Button
         class="py-3"

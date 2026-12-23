@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: test with a product that has an issue tracker.
  ***********************************************************************/
 
 import { release } from 'node:os';
@@ -49,7 +51,15 @@ vi.mock(import('node:os'), () => ({
   release: vi.fn(),
 }));
 
-vi.mock(import('/@product.json'));
+vi.mock(import('/@product.json'), async importOriginal => {
+  const { default: original } = await importOriginal();
+  return {
+    default: {
+      ...original,
+      GitHubFeedbackLinks: { bug: '', feature: '', issues: 'https://github.example.test/issues/new' },
+    },
+  };
+});
 
 const extensionLoaderMock: ExtensionLoader = {
   listExtensions: vi.fn(),

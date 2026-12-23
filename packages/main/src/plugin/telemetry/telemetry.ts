@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: no telemetry unless the product defines a key.
  ***********************************************************************/
 
 import * as os from 'node:os';
@@ -69,6 +71,11 @@ export class Telemetry {
 
   private static readonly SEGMENT_KEY = product.telemetry.key;
 
+  /** A product without a key has nowhere to send events to. */
+  static isAvailable(): boolean {
+    return !!Telemetry.SEGMENT_KEY;
+  }
+
   private cachedTelemetrySettings: TelemetryRule[] | undefined;
   private regexp: Map<string, RegExp> = new Map();
 
@@ -122,7 +129,8 @@ export class Telemetry {
         [TelemetrySettings.SectionName + '.' + TelemetrySettings.Enabled]: {
           markdownDescription: `${telemetryMessages.acceptMessage}${telemetryInfo}`,
           type: 'boolean',
-          default: true,
+          default: Telemetry.isAvailable(),
+          hidden: !Telemetry.isAvailable(),
         },
         [TelemetrySettings.SectionName + '.' + TelemetrySettings.Check]: {
           description: 'Dialog prompt for telemetry',
@@ -145,8 +153,10 @@ export class Telemetry {
     // running on a CI: never report anything. The configuration and the welcome screen
     // are left untouched, only the reporting is turned off for this run.
     this.isCIEnvironment = this.ciDetection.isCIEnvironment();
-    if (this.isCIEnvironment) {
-      console.warn('CI environment detected: telemetry is disabled for this run.');
+    if (this.isCIEnvironment || !Telemetry.isAvailable()) {
+      if (this.isCIEnvironment) {
+        console.warn('CI environment detected: telemetry is disabled for this run.');
+      }
       this.telemetryEnabled = false;
       this.telemetryInitialized = true;
 
@@ -190,7 +200,7 @@ export class Telemetry {
 
   isTelemetryEnabled(): boolean {
     // telemetry is never reported from a CI environment, whatever the configuration says
-    if (this.isCIEnvironment) {
+    if (this.isCIEnvironment || !Telemetry.isAvailable()) {
       return false;
     }
     const telemetryConfiguration = this.configurationRegistry.getConfiguration(TelemetrySettings.SectionName);
@@ -203,14 +213,14 @@ export class Telemetry {
       acceptMessage: product.telemetry.acceptMessage,
       info: product.telemetry.info
         ? {
-            link: product.telemetry.info?.link,
-            url: product.telemetry.info?.url,
+            link: product.telemetry.info.link,
+            url: product.telemetry.info.url,
           }
         : undefined,
       privacy: product.telemetry.privacy
         ? {
-            link: product.telemetry.privacy?.link,
-            url: product.telemetry.privacy?.url,
+            link: product.telemetry.privacy.link,
+            url: product.telemetry.privacy.url,
           }
         : undefined,
     } as TelemetryMessages;
@@ -280,7 +290,7 @@ export class Telemetry {
 
   async configureTelemetry(): Promise<void> {
     // the welcome screen asks to configure the telemetry when the user accepts it, keep it disabled on a CI
-    if (this.telemetryInitialized || this.isCIEnvironment) {
+    if (this.telemetryInitialized || this.isCIEnvironment || !Telemetry.isAvailable()) {
       return;
     }
 

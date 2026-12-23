@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: refer to Colima.
  ***********************************************************************/
 
 import * as fs from 'node:fs';
@@ -152,8 +154,8 @@ function updateKubernetesFactoryRegistration(
       {
         name: 'Container Engine Required',
         details: extensionApi.env.isLinux
-          ? 'Install and start a container engine (e.g. Podman) to create Kind clusters'
-          : 'Start your container provider (e.g. Podman) to create Kind clusters',
+          ? 'Install and start a container engine (e.g. Colima) to create Kind clusters'
+          : 'Start your container provider (e.g. Colima) to create Kind clusters',
       },
     ]);
   }

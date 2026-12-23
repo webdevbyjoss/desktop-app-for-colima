@@ -14,12 +14,16 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: only show the page for engines that have pods.
  ***********************************************************************/
 
+import type { ProviderInfo } from '@desktop-framework/api';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import type { PodInfoUI } from '/@/lib/pod/PodInfoUI';
 import { podsInfos } from '/@/stores/pods';
+import { providerInfos } from '/@/stores/providers';
 
 import { createNavigationPodEntry } from './navigation-registry-pod.svelte';
 
@@ -78,4 +82,19 @@ test('createNavigationPodEntry', async () => {
 
   expect(listEntry.page).toBe('pods');
   expect(listEntry.name).toBe('Pods (2)');
+});
+
+test('the entry is hidden until there is an engine with pods', () => {
+  const entry = createNavigationPodEntry();
+  const provider = (type: string): ProviderInfo => ({ containerConnections: [{ type }] }) as unknown as ProviderInfo;
+
+  providerInfos.set([provider('docker')]);
+  expect(entry.hidden).toBeTruthy();
+
+  providerInfos.set([provider('docker'), provider('podman')]);
+  expect(entry.hidden).toBeFalsy();
+
+  // the user can still hide it
+  entry.hidden = true;
+  expect(entry.hidden).toBeTruthy();
 });

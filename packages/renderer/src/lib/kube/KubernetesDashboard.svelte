@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: remove the articles about Podman Desktop. -->
 <script lang="ts">
 import type { IDisposable, ResourceCount } from '@desktop-framework/api';
 import type { KubernetesObject } from '@kubernetes/client-node';
@@ -26,13 +27,9 @@ import { isKubernetesExperimentalModeStore } from '/@/stores/kubernetes-experime
 import { kubernetesNoCurrentContext } from '/@/stores/kubernetes-no-current-context';
 import { kubernetesResourcesCount } from '/@/stores/kubernetes-resources-count';
 
-import deployAndTestKubernetesImage from './DeployAndTestKubernetes.png';
-import KubernetesDashboardGuideCard from './KubernetesDashboardGuideCard.svelte';
 import KubernetesDashboardResourceCard from './KubernetesDashboardResourceCard.svelte';
 import KubernetesEmptyPage from './KubernetesEmptyPage.svelte';
 import NamespaceDropdown from './NamespaceDropdown.svelte';
-import shareYourLocalProdmanImagesWithTheKubernetesImage from './ShareYourLocalPodmanImagesWithTheKubernetes.png';
-import workingWithKubernetesImage from './WorkingWithKubernetes.png';
 
 interface ExtendedKubernetesObject extends KubernetesObject {
   spec: {
@@ -221,18 +218,6 @@ const activeCounts = $derived.by(() => {
                 <!-- Graphs -->
                 
               {/if}
-              <!-- Articles and blog posts - collapsible -->
-              <div class="flex flex-1 flex-col pt-2">
-                <Expandable>
-                  <!-- eslint-disable-next-line sonarjs/no-unused-vars -->
-                  {#snippet title()}<div class="text-xl">Explore articles and blog posts</div>{/snippet}
-                  <div class="grid grid-cols-3 gap-4 pt-2">
-                    <KubernetesDashboardGuideCard title='Deploy and test Kubernetes containers using Podman Desktop' image={deployAndTestKubernetesImage} link='https://developers.redhat.com/articles/2023/06/09/deploy-and-test-kubernetes-containers-using-podman-desktop'/>
-                    <KubernetesDashboardGuideCard title='Working with Kubernetes in Podman Desktop' image={workingWithKubernetesImage} link='https://developers.redhat.com/articles/2023/11/06/working-kubernetes-podman-desktop'/>
-                    <KubernetesDashboardGuideCard title='Share your local podman images with the Kubernetes cluster' image={shareYourLocalProdmanImagesWithTheKubernetesImage} link='https://podman-desktop.io/blog/sharing-podman-images-with-kubernetes-cluster'/>
-                  </div>
-                </Expandable>
-              </div>
             </div>
           </div>
         </div>

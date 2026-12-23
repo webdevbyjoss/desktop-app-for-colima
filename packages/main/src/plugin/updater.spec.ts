@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: test with a product that has an update URL.
  ***********************************************************************/
 
 import type { ClientRequest, IncomingMessage, RequestOptions } from 'node:http';
@@ -170,7 +172,7 @@ beforeEach(() => {
   };
 
   vi.mocked(product).update = {
-    url: '',
+    url: 'https://updates.example.test',
   };
 
   vi.mocked(commandRegistryMock.executeCommand).mockResolvedValue(undefined);
@@ -263,6 +265,21 @@ test('expect setFeedURL not to be called when product.update.url is empty', () =
   ).init();
 
   expect(autoUpdater.setFeedURL).not.toHaveBeenCalled();
+});
+
+test('expect no update check when product.update.url is empty', () => {
+  vi.mocked(product).update = { url: '' };
+
+  new Updater(
+    messageBoxMock,
+    configurationRegistryMock,
+    statusBarRegistryMock,
+    commandRegistryMock,
+    taskManagerMock,
+    apiSenderMock,
+  ).init();
+
+  expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
 });
 
 test('expect setFeedURL to be called with generic provider when product.update.url is set', () => {

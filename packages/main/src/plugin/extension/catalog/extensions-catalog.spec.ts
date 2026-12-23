@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: test with a product that has a catalog.
  ***********************************************************************/
 
 import * as nodeHttp from 'node:http';
@@ -34,6 +36,10 @@ import { ExtensionPlatformService } from '/@/plugin/extension/extension-platform
 import { ExtensionsCatalog } from './extensions-catalog.js';
 
 vi.mock(import('/@/plugin/extension/extension-platform.js'));
+vi.mock(import('/@product.json'), async importOriginal => {
+  const { default: original } = await importOriginal();
+  return { default: { ...original, catalog: { default: 'https://catalog.example.test/extensions.json' } } };
+});
 
 let extensionsCatalog: ExtensionsCatalog;
 
@@ -178,6 +184,18 @@ afterEach(() => {
   if (server?.readyState) {
     server.close();
   }
+});
+
+test('should not send a request without a catalog URL', async () => {
+  vi.mocked(configurationRegistry.getConfiguration).mockReturnValue({
+    get: vi.fn().mockReturnValue(''),
+  } as unknown as Configuration);
+  const fetchSpy = vi.spyOn(globalThis, 'fetch');
+
+  expect(await extensionsCatalog.getExtensions()).toEqual([]);
+  expect(fetchSpy).not.toHaveBeenCalled();
+  expect(console.error).not.toHaveBeenCalled();
+  fetchSpy.mockRestore();
 });
 
 test('should skip extensions with only preview versions in fetchable list', async () => {

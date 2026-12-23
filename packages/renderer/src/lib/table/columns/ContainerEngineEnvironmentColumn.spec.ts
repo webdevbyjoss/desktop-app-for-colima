@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: always show the name of the engine.
  ********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -121,10 +123,10 @@ beforeEach(() => {
   vi.mocked(providers).providerInfos = writable([PODMAN_PROVIDER, DOCKER_PROVIDER]);
 });
 
-test('single connection connection type should use it as label', async () => {
+test('a single connection should use its name as label', async () => {
   const { getByText } = render(EnvironmentColumn, { object: DOCKER_IMAGE });
 
-  const text = getByText('docker');
+  const text = getByText('Docker');
   expect(text).toBeInTheDocument();
 });
 

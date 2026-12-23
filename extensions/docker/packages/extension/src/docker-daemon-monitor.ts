@@ -14,16 +14,35 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: skip the sockets handled by the Colima extension.
  ***********************************************************************/
 
 import { realpath } from 'node:fs/promises';
 import * as http from 'node:http';
+import { homedir } from 'node:os';
+import { isAbsolute, join, relative } from 'node:path';
 
 import * as extensionApi from '@podman-desktop/api';
 import type { DockerContextInfo } from '@podman-desktop/docker-extension-api';
 
 import { getDockerInstallation } from './docker-cli';
 import type { DockerContextHandler } from './docker-context-handler';
+
+/** Colima profiles are registered, with their lifecycle, by the Colima extension. */
+export function isColimaSocket(socketPath: string): boolean {
+  const homes = [process.env['COLIMA_HOME'], join(homedir(), '.colima')];
+  if (process.env['XDG_CONFIG_HOME']) {
+    homes.push(join(process.env['XDG_CONFIG_HOME'], 'colima'));
+  }
+  return homes.some(home => {
+    if (!home) {
+      return false;
+    }
+    const path = relative(home, socketPath);
+    return path !== '' && !path.startsWith('..') && !isAbsolute(path);
+  });
+}
 
 /**
  * Monitors Docker CLI contexts and registers one ContainerProviderConnection per local
@@ -160,6 +179,9 @@ export class DockerDaemonMonitor {
               console.log(`Unable to resolve docker socket path '${socketPath}'`, error);
             }
           }
+        }
+        if (isColimaSocket(resolved)) {
+          continue;
         }
         if (seen.has(resolved)) {
           continue;

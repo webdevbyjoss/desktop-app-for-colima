@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: no direct feedback without telemetry, as it is what sends it. -->
 <script lang="ts">
 import type { FeedbackCategory } from '@desktop-framework/api';
 import { Button, CloseButton, Dropdown, Link, Modal } from '@podman-desktop/ui-svelte';
@@ -10,8 +11,8 @@ import DirectFeedback from './feedbackForms/DirectFeedback.svelte';
 import GitHubIssueFeedback from './feedbackForms/GitHubIssueFeedback.svelte';
 
 let displayModal = $state(false);
-const DEFAULT_CATEGORY: FeedbackCategory = 'developers';
-let category: FeedbackCategory = $state(DEFAULT_CATEGORY);
+let defaultCategory: FeedbackCategory = 'developers';
+let category: FeedbackCategory = $state('developers');
 let hasContent: boolean = false;
 let categoryGitHubLinks: { [category: string]: string } | undefined = $state({});
 let feedbackLinks: { [category: string]: string } = $state({});
@@ -28,7 +29,7 @@ window.events?.receive('display-feedback', () => {
 function closeModal(): void {
   displayModal = false;
   // reset fields
-  category = DEFAULT_CATEGORY;
+  category = defaultCategory;
 }
 
 async function hideModal(confirm = true): Promise<void> {
@@ -71,6 +72,14 @@ onMount(async () => {
     if (Object.keys(feedbackLinks).length > 0) {
       feedbackCategories.set('other', '❓ Other');
     }
+  }
+
+  // direct feedback is a telemetry event: without telemetry, the message would be lost
+  if (!(await window.getTelemetryMessages())?.acceptMessage) {
+    feedbackCategories.delete('developers');
+    feedbackCategories.delete('design');
+    defaultCategory = feedbackCategories.keys().next().value ?? 'other';
+    category = defaultCategory;
   }
 });
 </script>

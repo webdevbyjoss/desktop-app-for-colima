@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the name of the product.
  ***********************************************************************/
 
 import { type IConfigurationNode, IConfigurationRegistry } from '@desktop-framework/api/configuration';
@@ -31,7 +33,7 @@ export class TrayVisibility {
       properties: {
         ['preferences.ShowTrayIcon']: {
           description:
-            'Show Podman Desktop icon in the system tray. When disabled, closing the window will always quit the application. (Requires restart)',
+            'Show the Desktop app for Colima icon in the system tray. When disabled, closing the window will always quit the application. (Requires restart)',
           type: 'boolean',
           default: true,
         },

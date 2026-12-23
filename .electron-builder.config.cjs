@@ -1,3 +1,4 @@
+// Modified in 2026 by the Desktop app for Colima contributors: leave out Podman, ship the licence files, publish only to our own URL, let unsigned builds start.
 /**********************************************************************
  * Copyright (C) 2024 Red Hat, Inc.
  *
@@ -49,7 +50,7 @@ async function addElectronFuses(context) {
 
   const IS_LINUX = context.electronPlatformName === 'linux';
   const executableName = IS_LINUX
-    ? context.packager.appInfo.productFilename.toLowerCase().replace('-dev', '').replace(' ', '-')
+    ? context.packager.appInfo.productFilename.toLowerCase().replace('-dev', '').replaceAll(' ', '-')
     : context.packager.appInfo.productFilename; // .toLowerCase() to accomodate Linux file named `name` but productFileName is `Name` -- Replaces '-dev' because on Linux the executable name is `name` even for the DEV builds
 
   const electronBinaryPath = path.join(context.appOutDir, `${executableName}${ext}`);
@@ -60,6 +61,8 @@ async function addElectronFuses(context) {
   }
 
   await flipFuses(electronBinaryPath, {
+    // without a certificate, macOS on Apple silicon refuses to start the changed binary
+    resetAdHocDarwinSignature: context.electronPlatformName === 'darwin',
     version: FuseVersion.V1,
     [FuseV1Options.RunAsNode]: false,
     [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
@@ -116,55 +119,35 @@ const config = {
   npmRebuild: false,
   beforePack: async context => {
     const DEFAULT_ASSETS = [];
-    const PODMAN_EXTENSION_ASSETS = 'extensions/podman/packages/extension/assets';
     context.packager.config.extraResources = DEFAULT_ASSETS;
 
     // download & package remote extensions
     await packageRemoteExtensions(context);
+
+    // the licences require these files to come with every copy of the application,
+    // next to the ones of Electron and Chromium that electron-builder adds
+    context.packager.config.extraResources.push(
+      { from: 'LICENSE', to: 'licenses/LICENSE' },
+      { from: 'NOTICE', to: 'licenses/NOTICE' },
+      { from: 'CHANGES-FROM-UPSTREAM.md', to: 'licenses/CHANGES-FROM-UPSTREAM.md' },
+      { from: 'THIRD-PARTY-NOTICES.txt', to: 'licenses/THIRD-PARTY-NOTICES.txt' },
+    );
 
     // include product.json
     context.packager.config.extraResources.push({
       from: 'product.json',
       to: 'product.json',
     });
-
-    // universal build: include both arch-specific pkg files
-    if (
-      context.appOutDir.endsWith('mac-universal-x64-temp') ||
-      context.appOutDir.endsWith('mac-universal-arm64-temp')
-    ) {
-      context.packager.config.extraResources = DEFAULT_ASSETS;
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-macos-aarch64-*.pkg`);
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-macos-amd64-*.pkg`);
-      return;
-    }
-
-    if (context.arch === Arch.arm64 && context.electronPlatformName === 'darwin') {
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-macos-aarch64-*.pkg`);
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-image-arm64.zst`);
-    }
-
-    if (context.arch === Arch.x64 && context.electronPlatformName === 'darwin') {
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-macos-amd64-*.pkg`);
-      context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-image-x64.zst`);
-    }
-
-    if (context.electronPlatformName === 'win32') {
-      // add podman installer
-      if (context.arch === Arch.x64) {
-        context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-windows-amd64.msi`);
-        context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-image-x64.zst`);
-      }
-      if (context.arch === Arch.arm64) {
-        context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-installer-windows-arm64.msi`);
-        context.packager.config.extraResources.push(`${PODMAN_EXTENSION_ASSETS}/podman-image-arm64.zst`);
-      }
-    }
   },
   afterPack: async context => {
     await addElectronFuses(context);
   },
-  files: ['packages/**/dist/**', 'extensions/**/builtin/*.cdix/**', 'packages/main/src/assets/**'],
+  files: [
+    'packages/**/dist/**',
+    'extensions/**/builtin/*.cdix/**',
+    'packages/main/src/assets/**',
+    ...product.extensions.excluded.map(folder => `!extensions/${folder}/**`),
+  ],
   portable: {
     artifactName: `${product.artifactName}${artifactNameSuffix}-\${version}-\${arch}.\${ext}`,
   },
@@ -289,10 +272,7 @@ const config = {
         url: product.update.url,
         timeout: 10000,
       }
-    : {
-        provider: 'github',
-        timeout: 10000,
-      },
+    : null,
   /*extraMetadata: {
     version: process.env.VITE_APP_VERSION,
   },*/
@@ -300,11 +280,9 @@ const config = {
 
 // do not publish auto-update files for airgap mode
 if (process.env.AIRGAP_DOWNLOAD) {
-  config.publish = {
-    publishAutoUpdate: false,
-    provider: product.update?.url ? 'generic' : 'github',
-    ...(product.update?.url ? { url: product.update.url } : {}),
-  };
+  config.publish = product.update?.url
+    ? { publishAutoUpdate: false, provider: 'generic', url: product.update.url }
+    : null;
 }
 
 /**

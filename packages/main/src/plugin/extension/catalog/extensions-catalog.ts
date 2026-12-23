@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: no request when the product defines no catalog.
  ***********************************************************************/
 
 import { ApiSenderType } from '@desktop-framework/api/api-sender';
@@ -73,7 +75,7 @@ export class ExtensionsCatalog {
         [ExtensionsCatalogSettings.SectionName + '.' + ExtensionsCatalogSettings.catalogEnabled]: {
           description: 'Show the extension catalog in the UI. When disabled, hides the catalog suggestions.',
           type: 'boolean',
-          default: true,
+          default: !!ExtensionsCatalog.DEFAULT_EXTENSIONS_URL,
           hidden: true,
         },
       },
@@ -89,6 +91,10 @@ export class ExtensionsCatalog {
     const catalogUrl = this.configurationRegistry
       .getConfiguration(ExtensionsCatalogSettings.SectionName)
       .get<string>(ExtensionsCatalogSettings.registryUrl, ExtensionsCatalog.DEFAULT_EXTENSIONS_URL);
+
+    if (!catalogUrl) {
+      return;
+    }
 
     const startTime = performance.now();
     try {

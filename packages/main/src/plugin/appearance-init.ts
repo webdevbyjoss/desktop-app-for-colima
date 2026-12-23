@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: do not send feedback on experimental features to Podman Desktop.
  ***********************************************************************/
 
 import { STATUSBAR_REDESIGN_CONFIGURATION_KEY } from '@desktop-framework/api';
@@ -68,9 +70,7 @@ export class AppearanceInit {
           type: 'object',
           default: false,
           hidden: true,
-          experimental: {
-            githubDiscussionLink: 'https://github.com/podman-desktop/podman-desktop/discussions/20430',
-          },
+          experimental: {},
         },
       },
     };

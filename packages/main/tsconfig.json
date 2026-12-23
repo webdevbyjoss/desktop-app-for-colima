@@ -18,7 +18,7 @@
     "paths": {
       "/@/*": ["./src/*"],
       "/@tests/*": ["./tests/*"],
-      "/@product.json": ["../../product.json"]
+      "/@product.json": ["../../types/product-json.d.ts"]
     }
   },
   "include": ["src/**/*.ts", "scripts/**/*.ts", "vitest.setup.ts", "../../types/**/*.d.ts"]

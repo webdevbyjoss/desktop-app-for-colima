@@ -15,12 +15,16 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the name of the product.
  ***********************************************************************/
 
 import { existsSync, unlink } from 'node:fs';
 import path from 'node:path';
 import { app, type LaunchItems } from 'electron';
 import type { IConfigurationRegistry } from '@desktop-framework/api/configuration';
+
+import product from '/@product.json' with { type: 'json' };
 
 /**
  * On Windows, launching program automatically on startup is done via %APPDATA%\Roaming\Microsoft\Windows\Start Menu\Programs\Startup folder
@@ -122,8 +126,8 @@ export class WindowsStartup {
     }
 
     // An update can install a new binary in AppData/Local before it is running.
-    const programsData = path.resolve(app.getPath('appData'), '..', 'local/Programs/podman-desktop');
-    const podmanDesktopInPrograms = path.resolve(programsData, 'Podman Desktop.exe');
+    const programsData = path.resolve(app.getPath('appData'), '..', `local/Programs/${product.artifactName}`);
+    const podmanDesktopInPrograms = path.resolve(programsData, `${product.name}.exe`);
     if (existsSync(podmanDesktopInPrograms)) {
       this.podmanDesktopBinaryPath = podmanDesktopInPrograms;
     }

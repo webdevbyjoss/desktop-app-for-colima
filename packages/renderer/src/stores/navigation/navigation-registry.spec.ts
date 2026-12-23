@@ -14,12 +14,16 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: the Pods page needs an engine with pods.
  ***********************************************************************/
 
+import type { ProviderInfo } from '@desktop-framework/api';
 import { get } from 'svelte/store';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import { configurationProperties } from '/@/stores/configurationProperties';
+import { providerInfos } from '/@/stores/providers';
 
 import { fetchNavigationRegistries, navigationRegistry } from './navigation-registry';
 
@@ -41,6 +45,7 @@ test('check navigation registry items', async () => {
 });
 
 test('check update properties', async () => {
+  providerInfos.set([{ containerConnections: [{ type: 'podman' }] } as unknown as ProviderInfo]);
   // first, check that all items are visible
   const items = get(navigationRegistry);
   items.forEach(item => {

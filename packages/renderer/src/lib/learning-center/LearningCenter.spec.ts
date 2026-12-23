@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: nothing is displayed without guides.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -84,7 +86,7 @@ test('Toggling expansion sets configuration', async () => {
 
   expect(window.updateConfigurationValue).not.toHaveBeenCalled();
 
-  const button = screen.getByRole('button', { name: 'Learning Center' });
+  const button = await screen.findByRole('button', { name: 'Learning Center' });
   expect(button).toBeInTheDocument();
   await waitFor(() => expect(button).toHaveAttribute('aria-expanded', 'true'));
 
@@ -104,7 +106,7 @@ test('Toggling expansion sets configuration', async () => {
 test('Expanded when the config value not set', async () => {
   render(LearningCenter);
 
-  const button = screen.getByRole('button', { name: 'Learning Center' });
+  const button = await screen.findByRole('button', { name: 'Learning Center' });
   expect(button).toHaveAttribute('aria-expanded', 'true');
 });
 
@@ -114,7 +116,7 @@ test('Collapsed when the config value is set to not expanded', async () => {
 
   await waitFor(() => expect(window.getConfigurationValue).toBeCalled());
 
-  const button = screen.getByRole('button', { name: 'Learning Center' });
+  const button = await screen.findByRole('button', { name: 'Learning Center' });
   expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
@@ -124,6 +126,15 @@ test('Expanded when the config value is set to expanded', async () => {
 
   await waitFor(() => expect(window.getConfigurationValue).toBeCalled());
 
-  const button = screen.getByRole('button', { name: 'Learning Center' });
+  const button = await screen.findByRole('button', { name: 'Learning Center' });
   expect(button).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('Nothing is displayed without guides', async () => {
+  vi.mocked(window.listGuides).mockResolvedValue([]);
+  render(LearningCenter);
+
+  await waitFor(() => expect(window.listGuides).toBeCalled());
+
+  expect(screen.queryByText('Learning Center')).not.toBeInTheDocument();
 });

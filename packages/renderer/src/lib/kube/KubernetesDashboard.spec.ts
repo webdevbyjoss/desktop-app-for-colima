@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: no articles about Podman Desktop.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -109,12 +111,6 @@ test('Verify basic page with cluster', async () => {
 
   const title = screen.getByText('Dashboard');
   expect(title).toBeInTheDocument();
-
-  const guides = screen.getByText('Explore articles and blog posts');
-  expect(guides).toBeInTheDocument();
-
-  const guideCards = screen.queryAllByRole('button', { name: 'Read more' });
-  expect(guideCards).toHaveLength(3);
 
   expect(KubernetesDashboardResourceCard).toHaveBeenCalledTimes(9);
 });

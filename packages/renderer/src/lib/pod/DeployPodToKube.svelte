@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: use the name of the product. -->
 <script lang="ts">
 import type { V1Route } from '@desktop-framework/api';
 import { faExternalLink, faRocket } from '@fortawesome/free-solid-svg-icons';
@@ -483,7 +484,7 @@ let kubeDetails: string = $derived.by(() => {
           title="Create Ingress"
           required>
           Create an Ingress to get access to the local ports exposed, at the default Ingress Controller location.
-          Example: On default kind cluster created with Podman Desktop, it will be accessible at 'localhost:9090'.
+          Example: On default kind cluster created with Desktop app for Colima, it will be accessible at 'localhost:9090'.
           Requirements: Your cluster must have an Ingress Controller.</Checkbox>
       </div>
     {/if}

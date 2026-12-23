@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the documentation of the product when it defines no index to download.
  ***********************************************************************/
 
 import { createHash } from 'node:crypto';
@@ -41,6 +43,11 @@ export class DocumentationService extends Disposable {
   }
 
   async fetchDocumentation(): Promise<void> {
+    if (product.documentation.links.length === 0) {
+      this.documentation = product.documentation.fallback;
+      this.isInitialized = true;
+      return;
+    }
     try {
       const documentationJsons = await Promise.all(
         [...product.documentation.links].map(async item => {

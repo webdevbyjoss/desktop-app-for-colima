@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: the learning center needs a guide to be displayed.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -43,7 +45,9 @@ const COLUMN = '.max-w-\\[900px\\]';
 beforeEach(() => {
   vi.resetAllMocks();
   tablePersistence.storage = undefined;
-  vi.mocked(window.listGuides).mockResolvedValue([]);
+  vi.mocked(window.listGuides).mockResolvedValue([
+    { id: 'guide', url: 'https://guide.example.test', title: 'Guide', description: '', categories: [], icon: '' },
+  ]);
   vi.mocked(window.getConfigurationValue).mockResolvedValue(true);
 });
 

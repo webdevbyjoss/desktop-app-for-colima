@@ -1,0 +1,44 @@
+# Changes from upstream
+
+Desktop app for Colima is a modified version of [Podman Desktop](https://github.com/podman-desktop/podman-desktop).
+
+- Upstream commit: `bbf0987159d516098c30236eedc46e42d7f3309c` (2026-12-22, version 1.32.0-next)
+- Upstream licence: Apache License 2.0, kept in [LICENSE](LICENSE)
+
+## What changed
+
+- A new `colima` extension creates and manages Colima profiles, and is the default engine.
+- The `podman` and `podman-docker-context` extensions stay in the repository, but are left out of the application.
+- The `docker` extension leaves the sockets of Colima to the `colima` extension.
+- The name, application identifiers, logo, icons and illustrations are new.
+- Telemetry, automatic updates, the online extension catalog and the links to the support channels of
+  Podman Desktop are off. They need a key or a URL of our own in `product.json`.
+- The GitHub workflows, issue forms, security policy and contribution guide are our own. The governance, maintainer,
+  adopter, release and usage data documents of Podman Desktop are removed, as they describe that project.
+- Pages that only make sense with Podman are hidden when there is no Podman engine.
+
+## Files without a notice of their own
+
+Modified source files say so at the top. The formats below cannot hold a comment, or are generated.
+
+- `README.md` (rewritten)
+- `CONTRIBUTING.md` (rewritten)
+- `SECURITY.md` (rewritten)
+- `.github/ISSUE_TEMPLATE/*` (rewritten)
+- `product.json`
+- `package.json`
+- `pnpm-lock.yaml`
+- `featured.json`
+- `recommendations.json`
+- `packages/main/tsconfig.json`
+- `packages/main/src/assets/*`
+- `packages/main/src/plugin/explore-features/explore-features.json`
+- `packages/renderer/src/lib/images/logo.png`
+- `buildResources/*`
+- `extensions/compose/package.json`
+- `extensions/kind/package.json`
+- `extensions/kubectl-cli/package.json`
+- `extensions/registries/icon.png`
+
+When you change another upstream file, add `Modified in <year> by the Desktop app for Colima contributors: <what changed>.`
+at the top, or add the file to this list. `pnpm licenses:check` verifies it.

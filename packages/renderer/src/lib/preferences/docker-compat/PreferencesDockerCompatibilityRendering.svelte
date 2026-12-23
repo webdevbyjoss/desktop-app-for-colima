@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: use the name of the product. -->
 <script lang="ts">
 import SettingsPage from '/@/lib/preferences/SettingsPage.svelte';
 
@@ -8,7 +9,7 @@ import PreferencesDockerCompatibilitySocketMappingStatus from './PreferencesDock
 <SettingsPage title="Docker compatibility">
   {#snippet subtitle()}
   
-      Podman Desktop provides compatibility with Docker, allowing you to use your existing Docker commands, images and
+      Desktop app for Colima provides compatibility with Docker, allowing you to use your existing Docker commands, images and
       workflows.
     
   {/snippet}

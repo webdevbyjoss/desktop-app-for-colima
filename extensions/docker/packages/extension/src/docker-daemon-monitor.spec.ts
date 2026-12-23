@@ -14,10 +14,14 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: cover the sockets handled by the Colima extension.
  ***********************************************************************/
 
 import { realpath } from 'node:fs/promises';
 import * as http from 'node:http';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 import type { ContainerProviderConnection, Disposable, ExtensionContext, Provider } from '@podman-desktop/api';
 import { provider as providerApi } from '@podman-desktop/api';
@@ -26,7 +30,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { getDockerInstallation } from './docker-cli';
 import type { DockerContextHandler } from './docker-context-handler';
-import { DockerDaemonMonitor } from './docker-daemon-monitor';
+import { DockerDaemonMonitor, isColimaSocket } from './docker-daemon-monitor';
 
 vi.mock(import('node:fs/promises'));
 vi.mock(import('node:http'));
@@ -360,4 +364,10 @@ describe('updateProvider', () => {
 
     expect(fakeProvider.updateStatus).toHaveBeenCalledWith('stopped');
   });
+});
+
+test('Colima sockets are left to the Colima extension', () => {
+  expect(isColimaSocket(join(homedir(), '.colima', 'default', 'docker.sock'))).toBe(true);
+  expect(isColimaSocket(join(homedir(), '.colima-other', 'docker.sock'))).toBe(false);
+  expect(isColimaSocket('/var/run/docker.sock')).toBe(false);
 });

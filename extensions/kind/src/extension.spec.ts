@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: refer to Colima.
  ***********************************************************************/
 
 import * as fs from 'node:fs';
@@ -688,7 +690,7 @@ describe('provider warnings', () => {
     expect(PROVIDER_MOCK.updateWarnings).toHaveBeenCalledWith([
       {
         name: 'Container Engine Required',
-        details: 'Start your container provider (e.g. Podman) to create Kind clusters',
+        details: 'Start your container provider (e.g. Colima) to create Kind clusters',
       },
     ]);
   });
@@ -702,7 +704,7 @@ describe('provider warnings', () => {
     expect(PROVIDER_MOCK.updateWarnings).toHaveBeenCalledWith([
       {
         name: 'Container Engine Required',
-        details: 'Install and start a container engine (e.g. Podman) to create Kind clusters',
+        details: 'Install and start a container engine (e.g. Colima) to create Kind clusters',
       },
     ]);
   });
@@ -723,7 +725,7 @@ describe('provider warnings', () => {
     expect(PROVIDER_MOCK.updateWarnings).toHaveBeenCalledWith([
       {
         name: 'Container Engine Required',
-        details: 'Start your container provider (e.g. Podman) to create Kind clusters',
+        details: 'Start your container provider (e.g. Colima) to create Kind clusters',
       },
     ]);
   });

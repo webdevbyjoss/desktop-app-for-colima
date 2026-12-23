@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: use the name of the product.
  ***********************************************************************/
 import * as extensionApi from '@podman-desktop/api';
 
@@ -81,7 +83,7 @@ export async function installKubectlBinary(
     }
   } else {
     await extensionApi.window.showErrorMessage(
-      `Podman Desktop was unable to locate the kubectl binary in the ${extensionContext.storagePath}/bin folder. Please reinstall kubectl to ${extensionContext.storagePath}/bin and try again.`,
+      `Desktop app for Colima was unable to locate the kubectl binary in the ${extensionContext.storagePath}/bin folder. Please reinstall kubectl to ${extensionContext.storagePath}/bin and try again.`,
     );
   }
 }

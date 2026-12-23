@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: pin Colima by default.
  ***********************************************************************/
 import type { IDisposable } from '@desktop-framework/api';
 import { ApiSenderType } from '@desktop-framework/api/api-sender';
@@ -39,8 +41,8 @@ export enum PIN_REGISTRY_TELEMETRY_EVENTS {
 @injectable()
 export class PinRegistry implements IDisposable {
   #disposables: IDisposable[] = [];
-  // default to podman
-  #pinned: Set<string> = new Set(['podman']);
+  // default to colima
+  #pinned: Set<string> = new Set(['colima']);
   #configuration: containerDesktopAPI.Configuration | undefined;
 
   constructor(
@@ -135,7 +137,7 @@ export class PinRegistry implements IDisposable {
               description: 'pinned items in the status bar',
               type: 'array',
               hidden: true,
-              default: ['podman'],
+              default: ['colima'],
             },
           },
         },
