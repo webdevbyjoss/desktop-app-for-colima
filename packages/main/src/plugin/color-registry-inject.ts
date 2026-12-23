@@ -14,13 +14,17 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: apply the colors of theme-colors.ts.
  ***********************************************************************/
 
+import type { ColorDefinition } from '@desktop-framework/api';
 import { ApiSenderType } from '@desktop-framework/api/api-sender';
 import { inject, injectable } from 'inversify';
 
 import { ColorRegistry } from './color-registry.js';
 import { ConfigurationRegistry } from './configuration-registry.js';
+import { THEME_COLORS } from './theme-colors.js';
 
 /**
  * ColorRegistry is used by storybook to inject colors into the frontend with a script.
@@ -33,5 +37,11 @@ export class InjectableColorRegistry extends ColorRegistry {
     @inject(ConfigurationRegistry) configurationRegistry: ConfigurationRegistry,
   ) {
     super(apiSender, configurationRegistry);
+  }
+
+  protected override registerColor(colorId: string, definition: ColorDefinition): void {
+    // the high contrast themes fall back to light and dark, so give them the upstream color first
+    const { light, dark, hcLight = light, hcDark = dark } = definition;
+    super.registerColor(colorId, { light, dark, hcLight, hcDark, ...THEME_COLORS.get(colorId) });
   }
 }

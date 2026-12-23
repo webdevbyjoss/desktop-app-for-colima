@@ -1,0 +1,574 @@
+/**********************************************************************
+ * Copyright (C) 2026 Desktop app for Colima contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ ***********************************************************************/
+
+/* biome-ignore-all lint/style/noDescendingSpecificity: the rules are grouped by part of the window */
+
+/*
+ * The look of the application: shapes, spacing and type. Colors are in packages/main/src/plugin/theme-colors.ts.
+ *
+ * This file is outside of the Tailwind layers, so it wins over the classes of the components without changing them.
+ * - Select by role, aria-label or color variable. They are part of the behavior and change rarely upstream.
+ * - Use the --pd-* colors only, so that dark and high contrast themes keep working.
+ * - A selector that no longer matches after an update shows the upstream look, and breaks nothing.
+ */
+
+:root {
+  --look-radius: 8px;
+  --look-radius-card: 12px;
+  --look-shell: var(--pd-global-nav-bg);
+  --look-line: var(--pd-content-table-border);
+  --look-text: var(--pd-content-header);
+  --look-text-quiet: var(--pd-global-nav-icon);
+  --look-hover: var(--pd-global-nav-icon-hover-bg);
+  --look-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
+  --look-shadow-floating: 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16);
+}
+
+/* ---- Type ---- */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.006em;
+}
+
+.text-xs {
+  font-size: 11px;
+}
+
+.text-sm {
+  font-size: 12px;
+}
+
+.text-base,
+.text-md {
+  font-size: 13px;
+}
+
+h1.text-xl,
+[role='heading'][aria-level='1'].text-xl {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--pd-link) 25%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pd-input-field-stroke) transparent;
+}
+
+/* ---- Window: one quiet surface with the page as a sheet on top ---- */
+
+header#navbar {
+  border-bottom-color: transparent;
+}
+
+header#navbar button[id='Search button'] {
+  width: min(360px, 100%);
+  height: 26px;
+  border-radius: var(--look-radius);
+  background: var(--look-hover);
+  transition: background-color 120ms ease;
+}
+
+header#navbar button[id='Search button']:hover {
+  background: var(--pd-global-nav-icon-selected-bg);
+}
+
+nav[class*='--pd-global-nav-bg'],
+nav[class*='--pd-secondary-nav-bg'] {
+  border-right-color: transparent;
+}
+
+main > div > nav + div:last-child {
+  margin: 0 8px 0 0;
+  border: 1px solid var(--look-line);
+  border-radius: var(--look-radius-card);
+  box-shadow: var(--look-shadow);
+}
+
+/* ---- Navigation ---- */
+
+nav[aria-label='AppNavigation'] {
+  padding-top: 4px;
+}
+
+nav[aria-label='AppNavigation'] a {
+  display: block;
+  margin: 1px 8px;
+  border-radius: var(--look-radius);
+}
+
+nav[aria-label='AppNavigation'] a > div:first-child {
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--look-radius);
+  transition: background-color 120ms ease;
+}
+
+nav[aria-label='AppNavigation'] a .w-6 {
+  width: 18px;
+}
+
+nav[aria-label='AppNavigation'] a svg {
+  width: 18px;
+  height: 18px;
+}
+
+nav[aria-label='AppNavigation'] a span[aria-label$='title'] {
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+nav[aria-label='AppNavigation'] a > div[class*='--pd-global-nav-icon-selected-bg'] {
+  font-weight: 500;
+}
+
+:root:not(:has([data-pd-force-theme='hc-dark']))
+  nav[aria-label='AppNavigation']
+  a
+  > div[class*='--pd-global-nav-icon-selected-bg'] {
+  color: var(--pd-global-nav-icon-selected);
+}
+
+nav[aria-label='AppNavigation'] > div[aria-hidden='true'] {
+  border-top-color: transparent;
+}
+
+nav[aria-label='AppNavigation'] > a:last-of-type {
+  margin-bottom: 6px;
+}
+
+[data-settings-nav-row] {
+  width: auto;
+  min-height: 32px;
+  margin: 1px 8px;
+  padding-block: 4px;
+  border-left-width: 0;
+  border-radius: var(--look-radius);
+  font-size: 13px;
+  transition: background-color 120ms ease;
+}
+
+[data-settings-nav-row].pl-3 {
+  padding-inline: 8px;
+}
+
+[data-settings-nav-row] [data-settings-nav-title] {
+  font-weight: 400;
+}
+
+/* ---- Status bar: part of the window, not a black strip ---- */
+
+[aria-label='Status Bar'][data-pd-force-theme='dark'] {
+  --pd-statusbar-bg: var(--look-shell);
+  --pd-statusbar-text: var(--look-text-quiet);
+  --pd-statusbar-hover-bg: var(--look-hover);
+  --pd-status-contrast: var(--pd-status-running);
+}
+
+[aria-label='Status Bar'] {
+  height: 28px;
+  padding-inline: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+[aria-label='Status Bar'] button {
+  border-radius: 6px;
+}
+
+[role='navigation'][aria-label='Breadcrumb'] > [aria-label='Page Name'] {
+  font-weight: 400;
+}
+
+/* ---- Buttons ---- */
+
+button[class*='--pd-button-']:not([class*='--pd-button-tab']) {
+  min-height: 30px;
+  border-radius: var(--look-radius);
+  box-shadow: none;
+  font-weight: 500;
+  transition:
+    background-color 120ms ease,
+    transform 80ms ease;
+}
+
+button[class*='--pd-button-']:not([class*='--pd-button-tab']):not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ---- Tabs ---- */
+
+div:has(> [class*='--pd-tab-'], > button[class*='--pd-button-tab-']) {
+  gap: 2px;
+  padding-inline: 0;
+  border-bottom-color: transparent;
+}
+
+button[class*='--pd-button-tab-'],
+div[class*='--pd-tab-'] {
+  padding: 0;
+  border: 0;
+  border-radius: var(--look-radius);
+  transition: background-color 120ms ease;
+}
+
+button[class*='--pd-button-tab-'] {
+  padding: 5px 12px;
+}
+
+div[class*='--pd-tab-'] > a {
+  display: block;
+  padding: 5px 12px;
+}
+
+button[class*='--pd-button-tab-']:hover,
+div[class*='--pd-tab-']:hover {
+  background: var(--look-hover);
+}
+
+button[class*='border-[var(--pd-button-tab-border-selected)]'],
+div[class*='border-[var(--pd-tab-highlight)]'] {
+  background: var(--pd-global-nav-icon-selected-bg);
+  font-weight: 500;
+}
+
+[role='region'][aria-label='Tabs']:has([class*='--pd-tab-']) {
+  padding: 4px 20px 8px;
+}
+
+/* high contrast: an outline, because the text color is not made for the selected background */
+:root:has([data-pd-force-theme='hc-dark']) button[class*='border-[var(--pd-button-tab-border-selected)]'],
+:root:has([data-pd-force-theme='hc-dark']) div[class*='border-[var(--pd-tab-highlight)]'] {
+  background: none;
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+/* ---- Statuses: a soft tile, and words instead of capitals ---- */
+
+[role='status'].aspect-square {
+  border-width: 1px;
+  border-radius: 7px;
+}
+
+/* the status bar tells whether a high contrast theme is on: those keep the solid tile */
+:root:not(:has([data-pd-force-theme='hc-dark'])) [role='status'].aspect-square {
+  --tile: var(--pd-status-running);
+}
+
+:root:not(:has([data-pd-force-theme='hc-dark']))
+  [role='status'].aspect-square[class*='bg-[var(--pd-status-starting)]'] {
+  --tile: var(--pd-status-starting);
+}
+
+:root:not(:has([data-pd-force-theme='hc-dark']))
+  [role='status'].aspect-square[class*='bg-[var(--pd-status-degraded)]'] {
+  --tile: var(--pd-status-degraded);
+}
+
+:root:not(:has([data-pd-force-theme='hc-dark'])) [role='status'].aspect-square[class*='bg-[var(--pd-status-'] {
+  background: color-mix(in srgb, var(--tile) 15%, transparent);
+  color: var(--tile);
+}
+
+[aria-label='Connection Status Icon'].w-3 {
+  width: 7px;
+  height: 7px;
+}
+
+[aria-label='Connection Status Label'],
+[role='cell'] button .text-xs > div {
+  font-size: 12px;
+  text-transform: lowercase;
+}
+
+[aria-label='Connection Status Label']::first-letter,
+[role='cell'] button .text-xs > div::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---- Tables: rows with hairlines instead of a card for each row ---- */
+
+[role='table'] [role='row'] {
+  column-gap: 10px;
+}
+
+[role='table'] [role='columnheader'] {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+[role='table'] > [role='rowgroup']:first-child > [role='row'] {
+  height: 32px;
+}
+
+/* the arrow of the sorted column only, so that the titles fit */
+[role='table'] [role='columnheader'] > i.fa-sort {
+  display: none;
+}
+
+[role='table'] [role='columnheader'].cursor-pointer:hover {
+  color: var(--look-text);
+}
+
+[role='table'] > [role='rowgroup']:first-child {
+  border-bottom: 1px solid var(--look-line);
+}
+
+[role='table'] > [role='rowgroup']:last-child > div {
+  margin-bottom: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+[role='table'] > [role='rowgroup']:last-child > div > [role='row'] {
+  min-height: 44px;
+  border-radius: 0;
+}
+
+@media (min-width: 1000px) {
+  [role='table'] [role='columnheader'],
+  [role='table'] [role='columnheader'] > div {
+    overflow: visible;
+  }
+}
+
+/* ages and sizes on one line: they may use the gap next to a narrow column */
+[role='table'] [role='cell']:has(> .text-wrap) {
+  overflow: visible;
+}
+
+[role='table'] [role='cell'] > .text-wrap {
+  width: max-content;
+  max-width: max(100%, 64px);
+  font-size: 12px;
+}
+
+/* actions step back until the row is used */
+[role='table'] [role='row'] [role='cell']:last-child button {
+  color: var(--pd-table-body-text);
+}
+
+[role='table'] [role='row']:hover [role='cell']:last-child button:not(:disabled) {
+  color: var(--look-text);
+}
+
+/* ---- Fields ---- */
+
+div[class*='--pd-input-field-bg'] {
+  min-height: 32px;
+  border: 1px solid var(--pd-input-field-stroke);
+  border-radius: var(--look-radius);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+div[class*='--pd-input-field-bg']:hover {
+  border-color: var(--pd-input-field-icon);
+}
+
+div[class*='--pd-input-field-bg']:focus-within {
+  border-color: var(--pd-input-field-hover-stroke);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pd-input-field-hover-stroke) 18%, transparent);
+}
+
+div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
+  border-color: var(--pd-input-field-stroke-error);
+}
+
+/* ---- Cards ---- */
+
+[role='region'][aria-label='content'] div.rounded-lg.p-5:has(> [role='region'], > div, > button),
+[role='region'][aria-label$=' Provider'],
+[role='region'].rounded-md:has(> [aria-label='Provider Setup']),
+[role='region'].rounded-md:has(> [aria-label^='Extension '][aria-label$='left actions']) {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--look-line);
+  border-radius: var(--look-radius-card);
+  background: var(--pd-content-card-bg);
+}
+
+[aria-label='markdown-content'] {
+  --tw-prose-body: var(--pd-content-text);
+  --tw-prose-invert-body: var(--pd-content-text);
+  --tw-prose-links: var(--pd-link);
+  --tw-prose-invert-links: var(--pd-link);
+  color: var(--pd-content-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+[aria-label='Provider Connections'] [aria-label='markdown-content'] {
+  padding-bottom: 0;
+}
+
+[aria-label='Provider Connections'] [aria-label='markdown-content'] > p:first-child {
+  margin-top: 0;
+}
+
+/* resources: name on the left, connections or a description on the right */
+[role='region'][aria-label='Provider Setup'] {
+  flex: 0 0 210px;
+  border-right: 0;
+}
+
+[aria-label='Provider Setup'] > div {
+  max-width: none;
+  padding-block: 0;
+}
+
+[aria-label='Provider Setup'] .mt-10 {
+  margin-top: 14px;
+}
+
+[aria-label='Provider Setup'] .mt-10 > .justify-around {
+  justify-content: flex-start;
+}
+
+[aria-label='Provider Connections'] > div {
+  margin: 0;
+  padding: 0 20px 0 0;
+  border-right: 0;
+}
+
+/* extensions: the name once, then the description, the version and the actions */
+[role='region']:has(> [aria-label^='Extension '][aria-label$='left actions']) {
+  gap: 8px;
+}
+
+[role='region']:has(> [aria-label^='Extension '][aria-label$='left actions']) > * {
+  border: 0;
+}
+
+[aria-label^='Extension '][aria-label$='right actions'] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 0 0;
+}
+
+[aria-label^='Extension '][aria-label$='right actions'] > :first-child:not(:only-child) {
+  display: none;
+}
+
+[aria-label^='Extension '][aria-label$='right actions'] > .absolute {
+  position: static;
+  flex-direction: row;
+  gap: 6px;
+  color: var(--pd-table-header-text);
+}
+
+[role='region'][aria-label='search'] > .pl-7 {
+  padding-left: 20px;
+}
+
+[aria-label='Extension Badge'],
+[aria-label='Extension Badge'] + div {
+  margin-top: 10px;
+}
+
+[aria-label^='badge-'] {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+/* dashboard */
+[role='region'][aria-label$=' Provider'] .justify-center,
+[role='region'][aria-label$=' Provider'] .justify-around {
+  justify-content: flex-start;
+}
+
+[role='region'][aria-label$=' Provider'] .justify-around {
+  gap: 16px;
+  margin-top: 0;
+}
+
+[class*='--pd-content-card-carousel-card-bg'] {
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--look-line);
+  border-radius: var(--look-radius-card);
+}
+
+[class*='--pd-content-card-carousel-card-bg'] > img {
+  height: 150px;
+  max-height: none;
+  border-radius: 0;
+}
+
+[class*='--pd-content-card-carousel-card-bg'] > button {
+  color: #fff;
+}
+
+[class*='--pd-content-card-carousel-card-bg'] > div > * {
+  padding-top: 0;
+  margin-bottom: 8px;
+}
+
+[class*='--pd-content-card-carousel-card-bg'] > div > a {
+  margin-left: -2px;
+}
+
+/* ---- Menus, dialogs and messages ---- */
+
+[title='Drop Down Menu Items'] {
+  padding: 4px;
+  border: 1px solid var(--pd-dropdown-ring);
+  border-radius: 10px;
+  box-shadow: var(--look-shadow-floating);
+}
+
+[title='Drop Down Menu Items'] > * {
+  border: 0;
+}
+
+[title='Drop Down Menu Items'] button {
+  padding: 8px;
+  border-radius: 6px;
+}
+
+[role='dialog'][aria-modal='true'] {
+  border-radius: 16px;
+  box-shadow: var(--look-shadow-floating);
+}
+
+/* the search palette */
+div[class*='--pd-content-card-bg'].shadow-lg.max-h-fit {
+  padding: 12px;
+  border: 1px solid var(--pd-modal-border);
+  border-radius: 14px;
+  background: var(--pd-modal-bg);
+  box-shadow: var(--look-shadow-floating);
+}
+
+[aria-label='fade-bg'] {
+  background: #000;
+  opacity: 0.35;
+  mix-blend-mode: normal;
+}

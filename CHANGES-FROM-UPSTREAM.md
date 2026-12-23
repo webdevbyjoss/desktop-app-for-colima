@@ -16,6 +16,18 @@ Desktop app for Colima is a modified version of [Podman Desktop](https://github.
 - The GitHub workflows, issue forms, security policy and contribution guide are our own. The governance, maintainer,
   adopter, release and usage data documents of Podman Desktop are removed, as they describe that project.
 - Pages that only make sense with Podman are hidden when there is no Podman engine.
+- The application has its own look, in light and dark. It is kept apart from the components of Podman Desktop, see below.
+
+## The look
+
+The look is in two files of our own, so that updates from upstream merge without conflicts:
+
+- [theme-colors.ts](packages/main/src/plugin/theme-colors.ts): the colors of the light and dark themes. A color that is not
+  listed keeps its upstream value, and so do the high contrast themes. `color-registry-inject.ts` applies them.
+- [theme.css](packages/renderer/src/theme/theme.css): shapes, spacing and type. `app.css` imports it.
+
+To change the look, edit these files and not the components. After an update from upstream, look at the main pages in light
+and dark: a style that no longer matches shows the upstream look, and a color that was renamed fails `theme-colors.spec.ts`.
 
 ## Files without a notice of their own
 

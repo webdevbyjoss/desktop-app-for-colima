@@ -1,4 +1,6 @@
+/* Modified in 2026 by the Desktop app for Colima contributors: load the theme. */
 @import 'tailwindcss';
+@import './theme/theme.css';
 @config '../../../tailwind.config.cjs';
 
 /* Disable dragging links elements */
