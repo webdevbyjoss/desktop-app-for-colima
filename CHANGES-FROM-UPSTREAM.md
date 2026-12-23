@@ -2,7 +2,7 @@
 
 Desktop app for Colima is a modified version of [Podman Desktop](https://github.com/podman-desktop/podman-desktop).
 
-- Upstream commit: `bbf0987159d516098c30236eedc46e42d7f3309c` (2026-12-22, version 1.32.0-next)
+- Upstream commit: `5721cac1b4365d10f1c82f9b15c52a6ee86572ba` (2026-12-23, version 1.32.0-next)
 - Upstream licence: Apache License 2.0, kept in [LICENSE](LICENSE)
 
 ## What changed
