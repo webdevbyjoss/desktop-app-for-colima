@@ -35,7 +35,7 @@
   --look-text: var(--pd-content-header);
   --look-text-quiet: var(--pd-global-nav-icon);
   --look-hover: var(--pd-global-nav-icon-hover-bg);
-  --look-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
+  --look-gutter: 32px;
   --look-shadow-floating: 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16);
 }
 
@@ -76,51 +76,47 @@ h1.text-xl,
   scrollbar-color: var(--pd-input-field-stroke) transparent;
 }
 
-/* ---- Window: one quiet surface with the page as a sheet on top ---- */
+/* ---- Window: one surface everywhere, parts are separated by hairlines ---- */
 
 header#navbar {
-  border-bottom-color: transparent;
+  height: 52px;
+  flex-shrink: 0;
+  padding-inline: 8px;
+  border-bottom-color: var(--look-line);
 }
 
 header#navbar button[id='Search button'] {
-  width: min(360px, 100%);
-  height: 26px;
+  width: min(440px, 100%);
+  height: 32px;
+  border: 1px solid var(--pd-input-field-stroke);
   border-radius: var(--look-radius);
-  background: var(--look-hover);
   transition: background-color 120ms ease;
 }
 
 header#navbar button[id='Search button']:hover {
-  background: var(--pd-global-nav-icon-selected-bg);
-}
-
-nav[class*='--pd-global-nav-bg'],
-nav[class*='--pd-secondary-nav-bg'] {
-  border-right-color: transparent;
-}
-
-main > div > nav + div:last-child {
-  margin: 0 8px 0 0;
-  border: 1px solid var(--look-line);
-  border-radius: var(--look-radius-card);
-  box-shadow: var(--look-shadow);
+  background: var(--look-hover);
 }
 
 /* ---- Navigation ---- */
 
+nav[class*='--pd-global-nav-bg'],
+nav[class*='--pd-secondary-nav-bg'] {
+  border-right-color: var(--look-line);
+}
+
 nav[aria-label='AppNavigation'] {
-  padding-top: 4px;
+  padding-block: 12px 8px;
 }
 
 nav[aria-label='AppNavigation'] a {
   display: block;
-  margin: 1px 8px;
+  margin: 2px 10px;
   border-radius: var(--look-radius);
 }
 
 nav[aria-label='AppNavigation'] a > div:first-child {
-  min-height: 32px;
-  padding: 4px 6px;
+  min-height: 36px;
+  padding: 6px 10px;
   border: 0;
   border-radius: var(--look-radius);
   transition: background-color 120ms ease;
@@ -135,8 +131,9 @@ nav[aria-label='AppNavigation'] a svg {
   height: 18px;
 }
 
-nav[aria-label='AppNavigation'] a span[aria-label$='title'] {
-  margin-left: 8px;
+nav[aria-label='AppNavigation'] a span[aria-label$='title'],
+nav[aria-label='AppNavigation'] a div[aria-label$='title'] {
+  margin-left: 10px;
   font-size: 13px;
 }
 
@@ -155,15 +152,20 @@ nav[aria-label='AppNavigation'] > div[aria-hidden='true'] {
   border-top-color: transparent;
 }
 
-nav[aria-label='AppNavigation'] > a:last-of-type {
-  margin-bottom: 6px;
+nav[class*='--pd-secondary-nav-bg'] {
+  min-width: 216px;
+}
+
+nav[class*='--pd-secondary-nav-bg'] > div:first-child > div {
+  margin-bottom: 8px;
+  padding: 24px 16px 0;
 }
 
 [data-settings-nav-row] {
   width: auto;
-  min-height: 32px;
-  margin: 1px 8px;
-  padding-block: 4px;
+  min-height: 36px;
+  margin: 2px 10px;
+  padding-block: 6px;
   border-left-width: 0;
   border-radius: var(--look-radius);
   font-size: 13px;
@@ -171,11 +173,72 @@ nav[aria-label='AppNavigation'] > a:last-of-type {
 }
 
 [data-settings-nav-row].pl-3 {
-  padding-inline: 8px;
+  padding-inline: 10px;
 }
 
 [data-settings-nav-row] [data-settings-nav-title] {
   font-weight: 400;
+}
+
+/* ---- Page: the same wide margin for titles, search, tabs, tables and cards ---- */
+
+.px-5 {
+  padding-inline: var(--look-gutter);
+}
+
+.mx-5 {
+  margin-inline: var(--look-gutter);
+}
+
+[role='region'][aria-label='search'] > :is(.pl-5, .pl-7) {
+  width: 380px;
+  padding-left: var(--look-gutter);
+}
+
+[role='region'] > [role='region'][aria-label='header'] {
+  padding: 8px 0 12px;
+}
+
+/* narrow window: smaller margins, and the page buttons wrap under each other */
+@media (max-width: 800px) {
+  :root {
+    --look-gutter: 20px;
+  }
+
+  [aria-label='additionalActions'] > .flex-nowrap {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 8px;
+  }
+
+  [aria-label='Provider Connections'] > div {
+    padding-right: 0;
+    max-width: 100%;
+  }
+}
+
+/* settings start at the title, like the other pages */
+[role='region'][aria-label='Content'] > .mx-auto {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Kubernetes dashboard: metrics line up with the title */
+.grow.p-5[class*='--pd-content-card-bg'] {
+  padding-inline: var(--look-gutter);
+}
+
+button.gap-4.p-4[class*='--pd-content-card-carousel-card-bg'] {
+  padding: 20px;
+}
+
+/* logs and terminals: the terminal measures its own padding, not its parent's */
+[role='term'] .xterm {
+  padding: 8px 12px 8px 24px;
+}
+
+[role='term'] .xterm .xterm-viewport {
+  background-color: var(--pd-terminal-background);
 }
 
 /* ---- Status bar: part of the window, not a black strip ---- */
@@ -188,14 +251,28 @@ nav[aria-label='AppNavigation'] > a:last-of-type {
 }
 
 [aria-label='Status Bar'] {
-  height: 28px;
-  padding-inline: 8px;
+  height: 40px;
+  flex-shrink: 0;
+  padding-inline: 20px;
+  border-top: 1px solid var(--look-line);
   align-items: center;
   font-size: 12px;
 }
 
+/* every entry sits on one centre line, wrapped in a tooltip or not */
+[aria-label='Status Bar'] > div {
+  align-items: center;
+  align-content: center;
+}
+
 [aria-label='Status Bar'] button {
+  height: 26px;
+  padding-inline: 6px;
   border-radius: 6px;
+}
+
+[aria-label='Status Bar'] [aria-label='Connection Status Icon'].absolute {
+  top: 3px;
 }
 
 [role='navigation'][aria-label='Breadcrumb'] > [aria-label='Page Name'] {
@@ -205,7 +282,8 @@ nav[aria-label='AppNavigation'] > a:last-of-type {
 /* ---- Buttons ---- */
 
 button[class*='--pd-button-']:not([class*='--pd-button-tab']) {
-  min-height: 30px;
+  min-height: 34px;
+  padding-inline: 16px;
   border-radius: var(--look-radius);
   box-shadow: none;
   font-weight: 500;
@@ -235,12 +313,12 @@ div[class*='--pd-tab-'] {
 }
 
 button[class*='--pd-button-tab-'] {
-  padding: 5px 12px;
+  padding: 7px 14px;
 }
 
 div[class*='--pd-tab-'] > a {
   display: block;
-  padding: 5px 12px;
+  padding: 7px 14px;
 }
 
 button[class*='--pd-button-tab-']:hover,
@@ -255,7 +333,7 @@ div[class*='border-[var(--pd-tab-highlight)]'] {
 }
 
 [role='region'][aria-label='Tabs']:has([class*='--pd-tab-']) {
-  padding: 4px 20px 8px;
+  padding: 8px var(--look-gutter) 12px;
 }
 
 /* high contrast: an outline, because the text color is not made for the selected background */
@@ -309,10 +387,18 @@ div[class*='border-[var(--pd-tab-highlight)]'] {
   text-transform: uppercase;
 }
 
+/* ---- Labels ---- */
+
+div[class*='bg-[var(--pd-label-bg)]'] {
+  padding: 3px 9px;
+  border: 1px solid var(--look-line);
+  border-radius: 999px;
+}
+
 /* ---- Tables: rows with hairlines instead of a card for each row ---- */
 
 [role='table'] [role='row'] {
-  column-gap: 10px;
+  column-gap: 12px;
 }
 
 [role='table'] [role='columnheader'] {
@@ -322,7 +408,7 @@ div[class*='border-[var(--pd-tab-highlight)]'] {
 }
 
 [role='table'] > [role='rowgroup']:first-child > [role='row'] {
-  height: 32px;
+  height: 40px;
 }
 
 /* the arrow of the sorted column only, so that the titles fit */
@@ -345,7 +431,7 @@ div[class*='border-[var(--pd-tab-highlight)]'] {
 }
 
 [role='table'] > [role='rowgroup']:last-child > div > [role='row'] {
-  min-height: 44px;
+  min-height: 56px;
   border-radius: 0;
 }
 
@@ -376,10 +462,25 @@ div[class*='border-[var(--pd-tab-highlight)]'] {
   color: var(--look-text);
 }
 
+/* a narrow column shows the environment without its frame, so the name still fits */
+@media (max-width: 1000px) {
+  [role='table'] [role='cell'] div[class*='bg-[var(--pd-label-bg)]'] {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* the column picker lines up with the header row */
+[role='table'] > [role='rowgroup']:first-child > .absolute.h-7 {
+  height: 40px;
+}
+
 /* ---- Fields ---- */
 
 div[class*='--pd-input-field-bg'] {
-  min-height: 32px;
+  min-height: 36px;
+  padding-inline: 10px;
   border: 1px solid var(--pd-input-field-stroke);
   border-radius: var(--look-radius);
   transition:
@@ -406,8 +507,8 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
 [role='region'][aria-label$=' Provider'],
 [role='region'].rounded-md:has(> [aria-label='Provider Setup']),
 [role='region'].rounded-md:has(> [aria-label^='Extension '][aria-label$='left actions']) {
-  margin-bottom: 12px;
-  padding: 16px;
+  margin-bottom: 16px;
+  padding: 24px;
   border: 1px solid var(--look-line);
   border-radius: var(--look-radius-card);
   background: var(--pd-content-card-bg);
@@ -435,6 +536,27 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
 [role='region'][aria-label='Provider Setup'] {
   flex: 0 0 210px;
   border-right: 0;
+}
+
+/* in a narrow window the right part moves below the name */
+[aria-label='Provider Setup'] + div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  [aria-label='Featured Provider Resources'] > [role='region'] {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  [role='region'][aria-label='Provider Setup'] {
+    flex-basis: auto;
+  }
+
+  [aria-label='Provider Setup'] + div {
+    flex: none;
+  }
 }
 
 [aria-label='Provider Setup'] > div {
@@ -483,17 +605,13 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
   color: var(--pd-table-header-text);
 }
 
-[role='region'][aria-label='search'] > .pl-7 {
-  padding-left: 20px;
-}
-
 [aria-label='Extension Badge'],
 [aria-label='Extension Badge'] + div {
   margin-top: 10px;
 }
 
 [aria-label^='badge-'] {
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 11px;
 }
@@ -517,8 +635,9 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
 }
 
 [class*='--pd-content-card-carousel-card-bg'] > img {
-  height: 150px;
-  max-height: none;
+  height: auto;
+  max-height: 260px;
+  aspect-ratio: 12 / 5;
   border-radius: 0;
 }
 
@@ -535,10 +654,39 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
   margin-left: -2px;
 }
 
+/* feature cards share the width and wrap, instead of scrolling sideways */
+[aria-label='Carousel container'] {
+  cursor: auto;
+}
+
+[aria-label='Carousel container'] > .transition-transform {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  width: 100%;
+  /* biome-ignore lint/complexity/noImportantStyles: the scroll offset is an inline style */
+  transform: none !important;
+}
+
+[aria-label='Carousel container'] > .transition-transform > div {
+  min-width: 0;
+}
+
+[aria-label='Carousel container'] [class*='--pd-content-card-carousel-card-bg'] {
+  width: auto;
+}
+
+button[aria-label='Scroll left'],
+button[aria-label='Scroll right'],
+[aria-label='Carousel container'] > .pointer-events-none,
+button[aria-label='Scroll left'] + div.pointer-events-none {
+  display: none;
+}
+
 /* ---- Menus, dialogs and messages ---- */
 
 [title='Drop Down Menu Items'] {
-  padding: 4px;
+  padding: 6px;
   border: 1px solid var(--pd-dropdown-ring);
   border-radius: 10px;
   box-shadow: var(--look-shadow-floating);
@@ -549,7 +697,7 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
 }
 
 [title='Drop Down Menu Items'] button {
-  padding: 8px;
+  padding: 10px 12px;
   border-radius: 6px;
 }
 
@@ -558,13 +706,41 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
   box-shadow: var(--look-shadow-floating);
 }
 
+/* title, text and buttons of a dialog share one left and right edge */
+[role='dialog'][aria-modal='true'] > .pl-4.pr-3 {
+  padding: 20px 20px 8px 24px;
+}
+
+[role='dialog'][aria-modal='true'] > .px-10 {
+  padding: 8px 24px;
+}
+
+[role='dialog'][aria-modal='true'] > .px-5.py-5 {
+  padding: 12px 24px 24px;
+}
+
 /* the search palette */
 div[class*='--pd-content-card-bg'].shadow-lg.max-h-fit {
-  padding: 12px;
+  margin-top: 6px;
+  padding: 16px;
   border: 1px solid var(--pd-modal-border);
   border-radius: 14px;
   background: var(--pd-modal-bg);
   box-shadow: var(--look-shadow-floating);
+}
+
+div[class*='--pd-content-card-bg'].shadow-lg.max-h-fit li > button {
+  padding: 5px 10px;
+  border-radius: var(--look-radius);
+}
+
+div[class*='--pd-content-card-bg'].shadow-lg.max-h-fit li > button .gap-1 {
+  gap: 10px;
+}
+
+div[class*='--pd-content-card-bg'].shadow-lg.max-h-fit > .border-t-\[1px\] {
+  margin-top: 12px;
+  padding: 14px 10px 0;
 }
 
 [aria-label='fade-bg'] {

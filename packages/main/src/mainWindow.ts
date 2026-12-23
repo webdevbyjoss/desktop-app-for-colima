@@ -14,6 +14,9 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: place the window buttons in the taller title bar, raise
+ * the minimum width.
  ***********************************************************************/
 
 import { join } from 'node:path';
@@ -45,7 +48,7 @@ let isExtensionsDevelopmentModeEnabled = false;
 
 async function createWindow(config?: WindowConfig): Promise<BrowserWindow> {
   const INITIAL_APP_WIDTH = 1050;
-  const INITIAL_APP_MIN_WIDTH = 640;
+  const INITIAL_APP_MIN_WIDTH = 860;
   const INITIAL_APP_HEIGHT = 700;
   const INITIAL_APP_MIN_HEIGHT = 600;
 
@@ -84,7 +87,7 @@ async function createWindow(config?: WindowConfig): Promise<BrowserWindow> {
 
   if (isMac()) {
     // change position of traffic light buttons
-    browserWindowConstructorOptions.trafficLightPosition = { x: 20, y: 13 };
+    browserWindowConstructorOptions.trafficLightPosition = { x: 20, y: 20 };
   }
 
   const browserWindow = new BrowserWindow(browserWindowConstructorOptions);

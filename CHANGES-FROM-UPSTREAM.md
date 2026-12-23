@@ -29,6 +29,13 @@ The look is in two files of our own, so that updates from upstream merge without
 To change the look, edit these files and not the components. After an update from upstream, look at the main pages in light
 and dark: a style that no longer matches shows the upstream look, and a color that was renamed fails `theme-colors.spec.ts`.
 
+Every surface is white in light mode and near-black in dark mode, and thin lines separate the parts. Use a line, not a gray
+background, to set a part off. `--look-gutter` in `theme.css` is the side margin of every page.
+
+Two small changes live outside these files. `mainWindow.ts` places the Mac window buttons in the taller title bar and sets the
+minimum width to 860, where every page still fits. `PreferencesNavigation.svelte` measures the settings menu once for requests
+that arrive together, because a queue of measurements froze the window.
+
 ## Files without a notice of their own
 
 Modified source files say so at the top. The formats below cannot hold a comment, or are generated.
