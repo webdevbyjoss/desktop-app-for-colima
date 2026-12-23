@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: measure the width once for requests that arrive together. -->
 <script lang="ts">
 import { DockerCompatibilitySettings } from '@desktop-framework/api';
 import { CONFIGURATION_DEFAULT_SCOPE } from '@desktop-framework/api/configuration';
@@ -133,9 +134,19 @@ function updateNavigationWidth(): void {
   }
 }
 
+let navigationWidthUpdateScheduled = false;
+
 function scheduleNavigationWidthUpdate(): void {
+  // Measuring lays out every row, so requests that arrive together share one measurement.
+  if (navigationWidthUpdateScheduled) return;
+  navigationWidthUpdateScheduled = true;
+
+  const update = (): void => {
+    navigationWidthUpdateScheduled = false;
+    updateNavigationWidth();
+  };
   // Measure after next paint so newly-shown items have final layout metrics.
-  tick().then(updateNavigationWidth).catch(updateNavigationWidth);
+  tick().then(update).catch(update);
 }
 
 function updateDockerCompatibility(): void {
