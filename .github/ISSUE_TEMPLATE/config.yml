@@ -1,1 +1,5 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
+contact_links:
+  - name: Problem with Colima itself
+    url: https://github.com/abiosoft/colima/issues
+    about: If the same thing fails with the colima command in a terminal, report it to the Colima project.

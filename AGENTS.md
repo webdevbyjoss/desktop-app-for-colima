@@ -1,4 +1,10 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: describe this fork. -->
+
 # AGENTS.md
+
+This repository is Desktop app for Colima, a modified version of Podman Desktop. Before you change anything, read
+[CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md): Colima code lives in
+`extensions/colima`, and each upstream file that you change needs a notice. The rest of this file comes from upstream.
 
 Podman Desktop is an Electron desktop app for managing containers and Kubernetes, built with Svelte 5+, TypeScript, and Tailwind CSS 4+. It supports Podman, Docker, Lima, and CRC engines via a plugin-based extension system.
 

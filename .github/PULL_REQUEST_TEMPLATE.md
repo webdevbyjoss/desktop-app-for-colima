@@ -7,8 +7,8 @@ screenshots or screencasts showing the difference -->
 
 ### What issues does this PR fix or reference?
 
-<!-- Include any related issues from Podman Desktop
-repository (or from another issue tracker). -->
+<!-- Include any related issues. -->
+<!-- Modified in 2026 by the Desktop app for Colima contributors: use our own issues. -->
 
 ### How to test this PR?
 

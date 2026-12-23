@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Checks and unit tests
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Fetch the upstream commit that the licence check compares with
+        run: |
+          git fetch --depth=1 https://github.com/podman-desktop/podman-desktop.git "$(grep -m1 -oE '[0-9a-f]{40}' CHANGES-FROM-UPSTREAM.md)"
+      - run: pnpm licenses:check
+      - run: pnpm exec biome format
+      - run: pnpm lint:check --quiet
+      - run: pnpm typecheck:main && pnpm typecheck:renderer && pnpm typecheck:extensions
+      - run: pnpm test:main && pnpm test:renderer && pnpm test:extensions
+
+  package:
+    name: Package for macOS
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          run_install: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+        env:
+          MODE: production
+      - run: pnpm licenses:notices
+      - name: Package without signing
+        run: pnpm exec electron-builder build --config .electron-builder.config.cjs --mac dir --arm64 --publish never
+        env:
+          MODE: production
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
