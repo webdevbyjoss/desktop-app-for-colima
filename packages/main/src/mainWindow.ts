@@ -48,7 +48,7 @@ let isExtensionsDevelopmentModeEnabled = false;
 
 async function createWindow(config?: WindowConfig): Promise<BrowserWindow> {
   const INITIAL_APP_WIDTH = 1050;
-  const INITIAL_APP_MIN_WIDTH = 860;
+  const INITIAL_APP_MIN_WIDTH = 640;
   const INITIAL_APP_HEIGHT = 700;
   const INITIAL_APP_MIN_HEIGHT = 600;
 

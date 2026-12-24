@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: show icons only in a small window. -->
 <svelte:options runes={true} />
 
 <!-- Native scrollbar hidden via Tailwind (no layout space); overlay thumb on hover. -->
@@ -38,12 +39,23 @@ const minWidth = 50;
 const maxWidth = 240;
 const expandedThreshold = 70;
 
+// a smaller window shows icons only, so that the page has enough room, until the user widens the bar
+const smallWindowWidth = 1024;
+
 let navWidth = $state(160);
-let expanded = $derived(navWidth > expandedThreshold);
+let windowWidth = $state(smallWindowWidth);
+let widenedByUser = $state(false);
+let smallWindow = $derived(windowWidth < smallWindowWidth);
+let shownWidth = $derived(smallWindow && !widenedByUser ? minWidth : navWidth);
+let expanded = $derived(shownWidth > expandedThreshold);
 let isDragging = $state(false);
 
 $effect(() => {
-  document.documentElement.style.setProperty('--spacing-leftnavbar', `${navWidth}px`);
+  document.documentElement.style.setProperty('--spacing-leftnavbar', `${shownWidth}px`);
+});
+
+$effect(() => {
+  if (!smallWindow) widenedByUser = false;
 });
 
 /** Custom overlay scrollbar: thumb position and height (0–1) */
@@ -120,7 +132,7 @@ function onResizeHandlePointerDown(e: PointerEvent): void {
   e.preventDefault();
   isDragging = true;
   resizeStartX = e.clientX;
-  resizeStartWidth = navWidth;
+  resizeStartWidth = shownWidth;
   if (e.currentTarget instanceof HTMLElement) {
     e.currentTarget.setPointerCapture(e.pointerId);
   }
@@ -130,6 +142,7 @@ function onResizeHandlePointerDown(e: PointerEvent): void {
 
 function onResizeMove(e: PointerEvent): void {
   const dx = e.clientX - resizeStartX;
+  widenedByUser = true;
   navWidth = Math.round(Math.max(minWidth, Math.min(maxWidth, resizeStartWidth + dx)));
 }
 
@@ -146,6 +159,7 @@ function onResizeHandleDblClick(): void {
 
 function toggleNavWidth(): void {
   navWidth = expanded ? minWidth : maxWidth;
+  widenedByUser = true;
   persistWidth();
 }
 
@@ -202,12 +216,12 @@ function onDidChangeConfigurationCallback(e: Event): void {
 }
 </script>
 
-<svelte:window />
+<svelte:window bind:innerWidth={windowWidth} />
 <nav
   class="group w-leftnavbar relative h-full flex-shrink-0 flex flex-col bg-[var(--pd-global-nav-bg)] border-[var(--pd-global-nav-bg-border)] border-r-[1px]"
   aria-label="AppNavigation"
   class:select-none={isDragging}
-  style:width="{navWidth}px">
+  style:width="{shownWidth}px">
   <NavItem href="/" tooltip="Dashboard" bind:meta={meta} {expanded}>
     <div class="flex items-center w-full">
       <div class="flex items-center justify-center flex-shrink-0 w-6 relative">
@@ -299,7 +313,7 @@ function onDidChangeConfigurationCallback(e: Event): void {
     role="separator"
     aria-orientation="vertical"
     aria-label="Resize navigation bar"
-    aria-valuenow={navWidth}
+    aria-valuenow={shownWidth}
     aria-valuemin={minWidth}
     aria-valuemax={maxWidth}
     {@attach longPress(toggleNavWidth)}

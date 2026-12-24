@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: leave out columns that do not fit. -->
 <style>
 .grid-table {
   display: grid;
@@ -13,6 +14,7 @@ import Checkbox from '../checkbox/Checkbox.svelte';
 import ChevronExpander from '../icons/ChevronExpander.svelte';
 import type { ListOrganizerItem } from '../layouts/ListOrganizer';
 import ListOrganizer from '../layouts/ListOrganizer.svelte';
+import { fitColumns } from './fit-columns';
 import type { Column, Row } from './table';
 import { collapsedStateMap, tablePersistence } from './table-persistence-store.svelte';
 
@@ -163,7 +165,7 @@ $effect(() => {
 
 // Computed visible columns based on configuration
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-let visibleColumns = $derived.by((): Column<T, any>[] => {
+let enabledColumns = $derived.by((): Column<T, any>[] => {
   if (columnItems.length === 0) {
     // Fallback to all columns when not yet initialized
     return columns;
@@ -186,6 +188,17 @@ let visibleColumns = $derived.by((): Column<T, any>[] => {
 
   return result;
 });
+
+// The columns that fit the current width of the table
+let tableWidth = $state(0);
+let visibleColumns = $derived(
+  fitColumns(
+    enabledColumns,
+    tableWidth,
+    20 + (row.info.selectable ? 32 : 0) + (enableLayoutConfiguration && tablePersistence ? 32 : 5),
+    row.info.selectable ? 3 : 2,
+  ),
+);
 
 let tableHtmlDivElement: HTMLDivElement | undefined = undefined;
 
@@ -484,6 +497,7 @@ function handleRowKeyDown(object: T, event: KeyboardEvent): void {
   class:hidden={data.length === 0}
   role="table"
   aria-label={kind}
+  bind:clientWidth={tableWidth}
   bind:this={tableHtmlDivElement}>
   <!-- Table header -->
   <div role="rowgroup" class="relative">

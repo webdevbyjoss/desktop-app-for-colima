@@ -76,6 +76,30 @@ h1.text-xl,
   scrollbar-color: var(--pd-input-field-stroke) transparent;
 }
 
+/* ---- Frame: title bar, then menu and page side by side, then status bar. Only the page gives way and scrolls ---- */
+
+main.h-screen {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+main.h-screen > div.flex-row.h-full {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+main.h-screen > div.flex-row.h-full > nav {
+  flex-shrink: 0;
+}
+
+main.h-screen > div.flex-row.h-full > div.flex-col.w-full {
+  flex: 1 1 0;
+  width: auto;
+}
+
 /* ---- Window: one surface everywhere, parts are separated by hairlines ---- */
 
 header#navbar {
@@ -148,6 +172,15 @@ nav[aria-label='AppNavigation'] a > div[class*='--pd-global-nav-icon-selected-bg
   color: var(--pd-global-nav-icon-selected);
 }
 
+/* icons only */
+nav[aria-label='AppNavigation']:not(:has([aria-label$='title'])) a {
+  margin-inline: 6px;
+}
+
+nav[aria-label='AppNavigation']:not(:has([aria-label$='title'])) a > div:first-child {
+  padding-inline: 9px;
+}
+
 nav[aria-label='AppNavigation'] > div[aria-hidden='true'] {
   border-top-color: transparent;
 }
@@ -199,6 +232,36 @@ nav[class*='--pd-secondary-nav-bg'] > div:first-child > div {
   padding: 8px 0 12px;
 }
 
+/* filters go under the search field when there is no room next to it */
+[role='region'][aria-label='search'] {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+[aria-label='bottomAdditionalActions']:not(:has(*)) {
+  display: none;
+}
+
+[aria-label='bottomAdditionalActions'] > .flex-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[aria-label='bottomAdditionalActions'] > .flex-row > * {
+  margin-inline: 0;
+}
+
+/* a setting keeps its control next to the text, or under it in a narrow page */
+[class*='--pd-invert-content-card-text'].space-y-4 > .flex-row.justify-between {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+[class*='--pd-invert-content-card-text'].space-y-4 > .flex-row.justify-between > .flex-col:first-child {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
 /* narrow window: smaller margins, and the page buttons wrap under each other */
 @media (max-width: 800px) {
   :root {
@@ -208,7 +271,11 @@ nav[class*='--pd-secondary-nav-bg'] > div:first-child > div {
   [aria-label='additionalActions'] > .flex-nowrap {
     flex-wrap: wrap;
     justify-content: flex-end;
-    row-gap: 8px;
+    gap: 8px;
+  }
+
+  [aria-label='additionalActions'] > .flex-nowrap > * {
+    margin-inline: 0;
   }
 
   [aria-label='Provider Connections'] > div {
@@ -219,8 +286,49 @@ nav[class*='--pd-secondary-nav-bg'] > div:first-child > div {
 
 /* settings start at the title, like the other pages */
 [role='region'][aria-label='Content'] > .mx-auto {
+  min-width: 0;
   max-width: none;
   margin-inline: 0;
+}
+
+/* settings tables: the description and the buttons go to the next line in a narrow page */
+[role='table'][aria-label='Registries'],
+[role='table'][aria-label='Registries'] [role='row'] {
+  border-color: var(--look-line);
+}
+
+@media (max-width: 900px) {
+  [role='table'][aria-label='cli-tools'] .divide-x {
+    flex-direction: column;
+    row-gap: 12px;
+  }
+
+  [role='table'][aria-label='cli-tools'] .divide-x > * {
+    border: 0;
+  }
+
+  [role='table'][aria-label='Registries'] [role='cell']:first-child {
+    min-width: 150px;
+  }
+
+  [role='table'][aria-label='Registries'] [role='row'] > .flex-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  [role='table'][aria-label='Registries'] [role='cell']:has(input) {
+    flex: 1 1 130px;
+  }
+
+  [role='table'][aria-label='Registries'] [role='cell']:has(button:not([aria-label*='password'])) {
+    flex: 0 0 auto;
+    width: auto;
+    margin-left: auto;
+  }
+
+  nav[aria-label='PreferencesNavigation'] {
+    max-width: 230px;
+  }
 }
 
 /* Kubernetes dashboard: metrics line up with the title */
@@ -230,6 +338,11 @@ nav[class*='--pd-secondary-nav-bg'] > div:first-child > div {
 
 button.gap-4.p-4[class*='--pd-content-card-carousel-card-bg'] {
   padding: 20px;
+}
+
+/* as many metrics in a row as fit */
+.grid-cols-4:has(> button.gap-4[class*='--pd-content-card-carousel-card-bg']) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
 }
 
 /* logs and terminals: the terminal measures its own padding, not its parent's */
@@ -397,7 +510,21 @@ div[class*='bg-[var(--pd-label-bg)]'] {
 
 /* ---- Tables: rows with hairlines instead of a card for each row ---- */
 
-[role='table'] [role='row'] {
+/* the titles and all rows share one set of columns: they line up, and a column is never narrower than its content */
+[role='table'][style*='--table-grid']:not(.hidden) {
+  display: grid;
+  grid-template-columns: var(--table-grid-table-columns);
+  column-gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+[role='table'][style*='--table-grid'] > [role='rowgroup'],
+[role='table'][style*='--table-grid'] > [role='rowgroup']:last-child > div,
+[role='table'][style*='--table-grid'] [role='row'].grid-table {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   column-gap: 12px;
 }
 
@@ -407,72 +534,66 @@ div[class*='bg-[var(--pd-label-bg)]'] {
   text-transform: none;
 }
 
-[role='table'] > [role='rowgroup']:first-child > [role='row'] {
+[role='table'][style*='--table-grid'] > [role='rowgroup']:first-child > [role='row'] {
   height: 40px;
 }
 
 /* the arrow of the sorted column only, so that the titles fit */
-[role='table'] [role='columnheader'] > i.fa-sort {
+[role='table'][style*='--table-grid'] [role='columnheader'] > i.fa-sort {
   display: none;
 }
 
-[role='table'] [role='columnheader'].cursor-pointer:hover {
+[role='table'][style*='--table-grid'] [role='columnheader'].cursor-pointer:hover {
   color: var(--look-text);
 }
 
-[role='table'] > [role='rowgroup']:first-child {
+[role='table'][style*='--table-grid'] > [role='rowgroup']:first-child {
   border-bottom: 1px solid var(--look-line);
 }
 
-[role='table'] > [role='rowgroup']:last-child > div {
+[role='table'][style*='--table-grid'] > [role='rowgroup']:last-child > div {
   margin-bottom: 0;
   border-width: 0 0 1px;
   border-radius: 0;
 }
 
-[role='table'] > [role='rowgroup']:last-child > div > [role='row'] {
+[role='table'][style*='--table-grid'] > [role='rowgroup']:last-child > div > [role='row'] {
   min-height: 56px;
   border-radius: 0;
 }
 
-@media (min-width: 1000px) {
-  [role='table'] [role='columnheader'],
-  [role='table'] [role='columnheader'] > div {
-    overflow: visible;
-  }
-}
-
-/* ages and sizes on one line: they may use the gap next to a narrow column */
-[role='table'] [role='cell']:has(> .text-wrap) {
+[role='table'][style*='--table-grid'] [role='columnheader'],
+[role='table'][style*='--table-grid'] [role='columnheader'] > div,
+[role='table'][style*='--table-grid'] [role='cell']:has(div[class*='bg-[var(--pd-label-bg)]']) {
   overflow: visible;
 }
 
-[role='table'] [role='cell'] > .text-wrap {
+[role='table'][style*='--table-grid'] [role='cell'] div[class*='bg-[var(--pd-label-bg)]'] {
+  max-width: 180px;
+}
+
+/* ages and sizes on one line */
+[role='table'][style*='--table-grid'] [role='cell']:has(> .text-wrap) {
+  overflow: visible;
+}
+
+[role='table'][style*='--table-grid'] [role='cell'] > .text-wrap {
   width: max-content;
   max-width: max(100%, 64px);
   font-size: 12px;
 }
 
 /* actions step back until the row is used */
-[role='table'] [role='row'] [role='cell']:last-child button {
+[role='table'][style*='--table-grid'] [role='row'] [role='cell']:last-child button {
   color: var(--pd-table-body-text);
 }
 
-[role='table'] [role='row']:hover [role='cell']:last-child button:not(:disabled) {
+[role='table'][style*='--table-grid'] [role='row']:hover [role='cell']:last-child button:not(:disabled) {
   color: var(--look-text);
 }
 
-/* a narrow column shows the environment without its frame, so the name still fits */
-@media (max-width: 1000px) {
-  [role='table'] [role='cell'] div[class*='bg-[var(--pd-label-bg)]'] {
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-}
-
 /* the column picker lines up with the header row */
-[role='table'] > [role='rowgroup']:first-child > .absolute.h-7 {
+[role='table'][style*='--table-grid'] > [role='rowgroup']:first-child > .absolute.h-7 {
   height: 40px;
 }
 
@@ -662,6 +783,7 @@ div[class*='--pd-input-field-bg']:has(> input[aria-invalid='true']) {
 [aria-label='Carousel container'] > .transition-transform {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 1200px;
   gap: 16px;
   width: 100%;
   /* biome-ignore lint/complexity/noImportantStyles: the scroll offset is an inline style */

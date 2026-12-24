@@ -32,9 +32,12 @@ and dark: a style that no longer matches shows the upstream look, and a color th
 Every surface is white in light mode and near-black in dark mode, and thin lines separate the parts. Use a line, not a gray
 background, to set a part off. `--look-gutter` in `theme.css` is the side margin of every page.
 
-Two small changes live outside these files. `mainWindow.ts` places the Mac window buttons in the taller title bar and sets the
-minimum width to 860, where every page still fits. `PreferencesNavigation.svelte` measures the settings menu once for requests
-that arrive together, because a queue of measurements froze the window.
+The window works from 640 pixels wide up to large monitors. The frame is fixed in `theme.css`, and only the page scrolls. Below
+1024 pixels the main menu shows icons only, and a table leaves out the columns that do not fit.
+
+A few small changes live outside these files. `mainWindow.ts` places the Mac window buttons in the taller title bar.
+`AppNavigation.svelte` switches to icons. `Table.svelte` uses `fit-columns.ts` to choose the columns. `PreferencesNavigation.svelte`
+measures the settings menu once for requests that arrive together, because a queue of measurements froze the window.
 
 ## Files without a notice of their own
 
