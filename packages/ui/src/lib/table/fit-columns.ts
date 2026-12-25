@@ -27,7 +27,7 @@ const NORMAL_COLUMN = 64;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyColumn<T> = Column<T, any>;
 
-function fraction(column: AnyColumn<unknown>): number {
+function fraction<T>(column: AnyColumn<T>): number {
   const width = column.info.width ?? '1fr';
   return width.endsWith('fr') ? Number.parseFloat(width) : 0;
 }
