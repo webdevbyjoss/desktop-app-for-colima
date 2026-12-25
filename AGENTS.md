@@ -2,9 +2,36 @@
 
 # AGENTS.md
 
-This repository is Desktop app for Colima, a modified version of Podman Desktop. Before you change anything, read
-[CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md): Colima code lives in
-`extensions/colima`, and each upstream file that you change needs a notice. The rest of this file comes from upstream.
+This repository is Desktop app for Colima, an experimental fork of Podman Desktop that adds support for Colima. The section
+below is ours and wins over the rest of this file, which comes from upstream.
+
+## Rules of this fork
+
+**Stay mergeable.** Upstream changes are merged in regularly, so every line that differs costs work later.
+
+- Colima code goes in `extensions/colima`, which has its own [AGENTS.md](extensions/colima/AGENTS.md).
+- The look goes in `theme-colors.ts` and `theme.css`, see [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md#the-look).
+- Elsewhere, make the smallest edit that works, and leave upstream code unformatted and unrenamed.
+- A fix that is not specific to Colima is a commit of its own, so that it can be offered upstream.
+
+**Keep everything legal.** Copyright headers, notices, and `LICENSE`, `NOTICE`, `LICENSING.md`, `CHANGES-FROM-UPSTREAM.md` and
+`THIRD-PARTY-NOTICES.txt` stay. An upstream source file that you change gets a `Modified in` line, and a file that you copy from
+one keeps its header, see [CONTRIBUTING.md](CONTRIBUTING.md#licence-rules). `pnpm licenses:check` verifies this.
+
+**Protect the user's computer.** Their own containers run in the Colima profile `default`, and they may have the app open. Work on
+a profile and a copy of the app of your own (skill `run-colima-app`), and stop only what you started.
+
+**Ask before anything leaves this computer**: a push, a pull request, an issue, a release or a comment. `gh` picks the public
+upstream repository unless told otherwise, so run this once in a new checkout, with the address of our repository:
+
+```bash
+gh repo set-default <owner>/<repository>
+```
+
+Skills for this fork: `merge-upstream`, `offer-fix-upstream`, `run-colima-app`. The other skills come from upstream:
+`release-notes` and `investigate-gh-run` are about its releases and workflows, and `mcp-testing` starts its application.
+
+## About the application
 
 Podman Desktop is an Electron desktop app for managing containers and Kubernetes, built with Svelte 5+, TypeScript, and Tailwind CSS 4+. It supports Podman, Docker, Lima, and CRC engines via a plugin-based extension system.
 

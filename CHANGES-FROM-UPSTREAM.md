@@ -47,6 +47,7 @@ Modified source files say so at the top. The formats below cannot hold a comment
 - `CONTRIBUTING.md` (rewritten)
 - `SECURITY.md` (rewritten)
 - `.github/ISSUE_TEMPLATE/*` (rewritten)
+- `.claude/settings.json`
 - `product.json`
 - `package.json`
 - `pnpm-lock.yaml`

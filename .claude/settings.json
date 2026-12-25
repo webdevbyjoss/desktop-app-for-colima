@@ -1,6 +1,23 @@
 {
   "permissions": {
-    "allow": ["mcp__podman-desktop-mcp__*", "Bash(gh issue view:*)", "Bash(gh pr view:*)"]
+    "allow": ["mcp__podman-desktop-mcp__*", "Bash(gh issue view:*)", "Bash(gh pr view:*)"],
+    "deny": ["Bash(git push upstream:*)", "Bash(git push --force:*)", "Bash(git push -f:*)", "Edit(/LICENSE)"],
+    "ask": [
+      "Edit(/NOTICE)",
+      "Edit(/LICENSING.md)",
+      "Bash(gh pr create:*)",
+      "Bash(gh issue create:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(colima delete)",
+      "Bash(colima delete -*)",
+      "Bash(colima delete default*)",
+      "Bash(colima stop)",
+      "Bash(colima stop -*)",
+      "Bash(colima stop default*)",
+      "Bash(docker system prune:*)",
+      "Bash(docker volume prune:*)"
+    ]
   },
   "hooks": {
     "PostToolUse": []
