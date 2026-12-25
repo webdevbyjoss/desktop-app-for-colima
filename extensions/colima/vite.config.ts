@@ -1,4 +1,5 @@
 /**********************************************************************
+ * Copyright (C) 2023-2025 Red Hat, Inc.
  * Copyright (C) 2026 Desktop app for Colima contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");

@@ -3,8 +3,9 @@
 A desktop application for [Colima](https://github.com/abiosoft/colima): manage profiles, containers, images, volumes,
 networks, Compose applications and Kubernetes on your Mac.
 
-Desktop app for Colima is a modified version of [Podman Desktop](https://github.com/podman-desktop/podman-desktop). It is not
-affiliated with, or endorsed by, Red Hat, the Podman Desktop project, the Colima project or Docker, Inc.
+**This is an experimental fork of [Podman Desktop](https://github.com/podman-desktop/podman-desktop)** that adds support for
+Colima. It is not affiliated with, or endorsed by, Red Hat, the Podman Desktop project, the Colima project or Docker, Inc.
+Expect rough edges, and keep copies of data you cannot lose.
 
 ## What it does
 
@@ -44,7 +45,20 @@ pnpm build && pnpm licenses:notices && pnpm compile:current
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
+## Relationship with Podman Desktop
+
+Podman Desktop is the work of Red Hat, Inc. and the Podman Desktop contributors. This fork adds Colima as an engine and keeps
+the rest as close to the original as it can, so that updates and fixes can travel in both directions:
+
+- **Updates come in.** The full history of Podman Desktop is part of this repository, and its new versions are merged.
+- **Fixes go back.** A fix that is not specific to Colima is a commit of its own, so that it can be offered to Podman Desktop.
+- **Our own parts stay apart.** Colima support is an extension, and the look is in two files.
+
+[CONTRIBUTING.md](CONTRIBUTING.md#work-with-podman-desktop) has the steps, and
+[CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md) lists what differs and the last merged version.
+
 ## Licence
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE), the [changes from upstream](CHANGES-FROM-UPSTREAM.md) and the
+[Apache License 2.0](LICENSE), the licence of Podman Desktop. See also [NOTICE](NOTICE) for the credits,
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for the packages in the application, and the
 [licensing guide](LICENSING.md).
