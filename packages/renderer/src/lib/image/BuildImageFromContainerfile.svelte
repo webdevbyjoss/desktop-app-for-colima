@@ -1,3 +1,4 @@
+<!-- Modified in 2026 by the Desktop app for Colima contributors: the build uses the selected container engine. -->
 <script lang="ts">
 /* eslint-disable no-useless-escape */
 // https://github.com/import-js/eslint-plugin-import/issues/1479
@@ -308,7 +309,6 @@ let providerConnections = $derived(
     return acc.concat(startedConnections);
   }, []),
 );
-let selectedProvider = $derived(providerConnections.length > 0 ? providerConnections[0] : undefined);
 $effect(() => {
   if (taskId && taskId !== buildImageInfo.taskId) {
     // switching previous task which could be finished or still running
@@ -338,7 +338,14 @@ $effect(() => {
       .replace(/\\/g, '/')
       .replace(/\/[^\/]*$/, '');
   }
-  buildImageInfo.selectedProvider = selectedProvider;
+  // keep the selected engine as long as it runs
+  const current = buildImageInfo.selectedProvider;
+  const running = providerConnections.some(
+    connection => connection.name === current?.name && connection.endpoint.socketPath === current?.endpoint.socketPath,
+  );
+  if (!running) {
+    buildImageInfo.selectedProvider = providerConnections[0];
+  }
 });
 
 let errorContainerImageName = $derived(
@@ -353,7 +360,7 @@ let hasInvalidFields = $derived(
     (platforms.length > 1 && !buildImageInfo.containerImageName) ||
     platforms.length === 0 ||
     !!errorContainerImageName ||
-    !selectedProvider,
+    !buildImageInfo.selectedProvider,
 );
 </script>
 

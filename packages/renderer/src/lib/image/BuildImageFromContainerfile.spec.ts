@@ -14,6 +14,8 @@
  * limitations under the License.
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified in 2026 by the Desktop app for Colima contributors: the build uses the selected container engine.
  ***********************************************************************/
 
 import '@testing-library/jest-dom/vitest';
@@ -363,6 +365,51 @@ test('Selecting one platform only calls buildImage once with the selected platfo
     undefined,
     true,
   );
+});
+
+test('The build uses the selected container engine, also when the form changes afterwards', async () => {
+  vi.mocked(window.getOsArch).mockResolvedValue('amd64');
+  vi.mocked(window.pathRelative).mockResolvedValue('containerfile');
+  setup();
+  const [provider] = get(providerInfos);
+  const [first] = provider.containerConnections;
+  const second = { ...first, name: 'second', endpoint: { socketPath: '/second.sock' } };
+  providerInfos.set([{ ...provider, containerConnections: [first, second] }]);
+  await waitRender();
+
+  await userEvent.click(screen.getByLabelText('Container engine'));
+  await userEvent.click(screen.getByRole('button', { name: 'second' }));
+  await userEvent.type(screen.getByRole('textbox', { name: 'Containerfile path' }), '/somepath/containerfile');
+  await userEvent.type(screen.getByRole('textbox', { name: 'Image name' }), 'foobar');
+  // the providers are refreshed regularly
+  providerInfos.set([{ ...provider, containerConnections: [{ ...first }, { ...second }] }]);
+  await tick();
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }));
+
+  await waitFor(() => expect(window.buildImage).toHaveBeenCalled());
+  expect(vi.mocked(window.buildImage).mock.calls[0][4]).toEqual(second);
+});
+
+test('A container engine that stopped is no longer selected', async () => {
+  vi.mocked(window.getOsArch).mockResolvedValue('amd64');
+  vi.mocked(window.pathRelative).mockResolvedValue('containerfile');
+  setup();
+  const [provider] = get(providerInfos);
+  const [first] = provider.containerConnections;
+  const second = { ...first, name: 'second', endpoint: { socketPath: '/second.sock' } };
+  providerInfos.set([{ ...provider, containerConnections: [first, second] }]);
+  await waitRender();
+
+  await userEvent.click(screen.getByLabelText('Container engine'));
+  await userEvent.click(screen.getByRole('button', { name: 'second' }));
+  providerInfos.set([{ ...provider, containerConnections: [first, { ...second, status: 'stopped' }] }]);
+  await tick();
+  await userEvent.type(screen.getByRole('textbox', { name: 'Containerfile path' }), '/somepath/containerfile');
+  await userEvent.type(screen.getByRole('textbox', { name: 'Image name' }), 'foobar');
+  await userEvent.click(screen.getByRole('button', { name: 'Build' }));
+
+  await waitFor(() => expect(window.buildImage).toHaveBeenCalled());
+  expect(vi.mocked(window.buildImage).mock.calls[0][4]).toEqual(first);
 });
 
 test.each(['Basic', 'Advanced'])('Cancel returns to images from the %s tab before a build', async tab => {
