@@ -83,13 +83,10 @@ warranty, section 9 makes it your responsibility alone.
 ### Your own code, and contributions
 
 You own your changes and may license them differently, even commercially. The upstream parts stay under Apache 2.0.
-Keeping everything under Apache 2.0 is simplest, and lets you exchange fixes with upstream.
+Keeping everything under Apache 2.0 is simplest.
 
 Contributions you receive come in under Apache 2.0 by default (section 5). If you may want to change the licence later,
 agree on that with contributors before you merge their work. If you wrote code as part of your job, check who owns it.
-
-If you send a fix to Podman Desktop, their rules apply: signed-off commits, and their `LLM_POLICY.md`, which asks for
-disclosure and human review of AI-assisted work.
 
 ## Before you share a copy
 

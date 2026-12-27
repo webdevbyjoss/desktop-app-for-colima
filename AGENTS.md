@@ -12,7 +12,7 @@ below is ours and wins over the rest of this file, which comes from upstream.
 - Colima code goes in `extensions/colima`, which has its own [AGENTS.md](extensions/colima/AGENTS.md).
 - The look goes in `theme-colors.ts` and `theme.css`, see [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md#the-look).
 - Elsewhere, make the smallest edit that works, and leave upstream code unformatted and unrenamed.
-- A fix that is not specific to Colima is a commit of its own, so that it can be offered upstream.
+- A fix that is not specific to Colima is a commit of its own, so that its conflicts in a merge are easy to resolve.
 
 **Keep everything legal.** Copyright headers, notices, and `LICENSE`, `NOTICE`, `LICENSING.md`, `CHANGES-FROM-UPSTREAM.md` and
 `THIRD-PARTY-NOTICES.txt` stay. An upstream source file that you change gets a `Modified in` line, and a file that you copy from
@@ -28,7 +28,7 @@ upstream repository unless told otherwise, so run this once in a new checkout, w
 gh repo set-default <owner>/<repository>
 ```
 
-Skills for this fork: `merge-upstream`, `offer-fix-upstream`, `run-colima-app`. The other skills come from upstream:
+Skills for this fork: `merge-upstream`, `run-colima-app`. The other skills come from upstream:
 `release-notes` and `investigate-gh-run` are about its releases and workflows, and `mcp-testing` starts its application.
 
 ## About the application

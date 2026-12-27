@@ -7,7 +7,7 @@ Desktop app for Colima is an experimental volunteer project. Be kind and respect
 - Colima itself, such as a profile that does not start in a terminal either: the
   [Colima project](https://github.com/abiosoft/colima)
 - Everything specific to Colima in this application: `extensions/colima`
-- Other parts of the application: here, and in [Podman Desktop](#work-with-podman-desktop) too if it helps there
+- Other parts of the application: here
 
 ## Before you open a pull request
 
@@ -37,17 +37,6 @@ git fetch --no-tags upstream main && git merge upstream/main
 1. Do not merge `pnpm-lock.yaml` by hand. Take the version of upstream, then run `pnpm install --no-frozen-lockfile`.
 2. Follow the steps for a new upstream version in [LICENSING.md](LICENSING.md#when-you-merge-a-new-upstream-version).
 3. Run the checks above, and look at the main pages in light and dark.
-
-### Offer a fix to Podman Desktop
-
-Keep the fix in a commit of its own. Then apply it to their code, in your GitHub fork of Podman Desktop:
-
-```bash
-git switch -c my-fix upstream/main && git cherry-pick -s <commit>
-```
-
-Remove the `Modified in` line and anything that is specific to this application, and follow their contribution guide and
-[LLM policy](LLM_POLICY.md): test it yourself, describe it in your own words, and say when AI helped.
 
 ## Licence rules
 

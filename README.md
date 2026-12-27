@@ -59,13 +59,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) to report
 ## Relationship with Podman Desktop
 
 Podman Desktop is the work of Red Hat, Inc. and the Podman Desktop contributors. This fork adds Colima as an engine and keeps
-the rest as close to the original as it can, so that updates and fixes can travel in both directions:
+the rest as close to the original as it can, so that it can take over new versions of Podman Desktop:
 
 - **Updates come in.** The full history of Podman Desktop is part of this repository, and its new versions are merged.
-- **Fixes go back.** A fix that is not specific to Colima is a commit of its own, so that it can be offered to Podman Desktop.
 - **Our own parts stay apart.** Colima support is an extension, and the look is in two files.
 
-[CONTRIBUTING.md](CONTRIBUTING.md#work-with-podman-desktop) has the steps, and
+[CONTRIBUTING.md](CONTRIBUTING.md#take-over-an-update) has the steps, and
 [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md) lists what differs and the last merged version.
 
 ## Licence
