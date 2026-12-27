@@ -3,7 +3,7 @@
   "name": "colima",
   "displayName": "Colima",
   "description": "Create and manage Colima profiles: Docker engines and Kubernetes in lightweight VMs",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "icon": "icon.png",
   "publisher": "desktop-app-for-colima",
   "license": "Apache-2.0",

@@ -26,7 +26,10 @@ port and Colima profile, and leaves both alone.
 4. **Look** at each page that you changed at 640, 1024 and 1440 pixels wide, in light and dark, and read the log for errors.
    A page is right when nothing is cut off and only the page itself scrolls.
 
-5. **Stop** only your copy: `kill $(pgrep -f -- "--user-data-dir=$T/profile")`.
+5. **Click** only in a row or card that shows a name of your own. Your copy lists the user's containers next to yours, so
+   the first "Stop" on a page is often theirs. End a script at its first failed step: the next click lands on another page.
+
+6. **Stop** only your copy: `kill $(pgrep -f -- "--user-data-dir=$T/profile")`.
 
 ## Colima profiles
 

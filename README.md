@@ -15,7 +15,18 @@ Expect rough edges, and keep copies of data you cannot lose.
 - Browse the Kubernetes cluster of a profile
 - Connect to registries, set a proxy, and install extensions written for Podman Desktop
 
-## Run it
+## Install it
+
+You need a Mac with Apple silicon, and Colima (`brew install colima docker`).
+
+1. Download the `.dmg` file of the latest version from [Releases](../../releases), open it, and drag the application to
+   Applications.
+2. Open the application. macOS stops it the first time, because it is not signed with an Apple developer certificate.
+3. If you trust it, go to **System Settings > Privacy & Security**, and choose **Open Anyway**. You do this once per version.
+
+There are no automatic updates. To update, download the new version. Your profiles and containers belong to Colima and stay.
+
+## Run it from the source
 
 You need macOS, Node.js 24, pnpm 12, and Colima (`brew install colima docker`).
 
